@@ -1,7 +1,4 @@
-"""Extract RetailAction tar archives and inspect RetailAction + RPC datasets.
-
-All temporary paths stay strictly on Drive D:.
-"""
+"""Extract RetailAction tar archives and inspect RetailAction + RPC datasets."""
 
 from __future__ import annotations
 
@@ -14,7 +11,7 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
-PROJECT_ROOT = Path(r"D:\.vscode\tugas\SM5\PCD\UAS")
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
 TMP_DIR = PROJECT_ROOT / ".cache" / "tmp"
 TMP_DIR.mkdir(parents=True, exist_ok=True)
 os.environ["TEMP"] = str(TMP_DIR)
@@ -27,10 +24,9 @@ import io  # noqa: E402
 
 
 def print_disk_status(tag: str) -> tuple[float, float]:
-    c_free = shutil.disk_usage("C:\\").free / (1024**3)
-    d_free = shutil.disk_usage("D:\\").free / (1024**3)
-    print(f"[{tag}] Disk Free -> C: {c_free:.2f} GB | D: {d_free:.2f} GB", flush=True)
-    return c_free, d_free
+    free_gb = shutil.disk_usage(PROJECT_ROOT.anchor or str(PROJECT_ROOT)).free / (1024**3)
+    print(f"[{tag}] Disk Free ({PROJECT_ROOT.anchor or PROJECT_ROOT}) -> {free_gb:.2f} GB", flush=True)
+    return free_gb, free_gb
 
 
 def inspect_rpc() -> dict[str, Any]:

@@ -1,7 +1,7 @@
 task: detect
 mode: train
 model: yolo11s.pt
-data: D:\.vscode\tugas\SM5\PCD\UAS\data\rpc\yolo_dataset\dataset.yaml
+data: data/rpc/yolo_dataset/dataset.yaml
 epochs: 30
 time: null
 patience: 10
@@ -12,7 +12,7 @@ save_period: -1
 cache: false
 device: "0"
 workers: 4
-project: D:\.vscode\tugas\SM5\PCD\UAS\outputs\rpc\runs
+project: outputs/rpc/runs
 name: rpc_yolo11s
 exist_ok: true
 pretrained: true
@@ -113,4 +113,4 @@ auto_augment: randaugment
 erasing: 0.4
 cfg: null
 tracker: ultralytics-tracker.yaml
-save_dir: D:\.vscode\tugas\SM5\PCD\UAS\outputs\rpc\runs\rpc_yolo11s
+save_dir: outputs/rpc/runs/rpc_yolo11s

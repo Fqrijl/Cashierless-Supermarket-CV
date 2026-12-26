@@ -1,6 +1,6 @@
 {
   "model": "yolo11s.pt",
-  "weights_path": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\models\\rpc_yolo_best.pt",
+  "weights_path": "models/rpc_yolo_best.pt",
   "gpu": {
     "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
     "total_vram_gb": 4.0,

@@ -703,8 +703,35 @@ def _discover_retailaction_clips_indexed(limit_per_class: int = 25) -> list[dict
     if idx_file.exists():
         try:
             items = json.loads(idx_file.read_text(encoding="utf-8"))
-            if isinstance(items, list) and items and Path(items[0]["rank0"]).exists():
-                return items
+            if isinstance(items, list) and items:
+                resolved: list[dict[str, Any]] = []
+                for it in items:
+                    r0_raw = it.get("rank0")
+                    if not r0_raw:
+                        continue
+                    r0_p = Path(r0_raw) if Path(r0_raw).is_absolute() else (_PROJECT_ROOT / r0_raw.replace("\\", "/"))
+                    if not r0_p.exists():
+                        continue
+                    r1_raw = it.get("rank1")
+                    r1_p = (
+                        (Path(r1_raw) if Path(r1_raw).is_absolute() else (_PROJECT_ROOT / r1_raw.replace("\\", "/")))
+                        if r1_raw
+                        else None
+                    )
+                    meta_raw = it.get("metadata")
+                    meta_p = (
+                        (Path(meta_raw) if Path(meta_raw).is_absolute() else (_PROJECT_ROOT / meta_raw.replace("\\", "/")))
+                        if meta_raw
+                        else None
+                    )
+                    resolved.append({
+                        **it,
+                        "rank0": str(r0_p),
+                        "rank1": str(r1_p) if (r1_p and r1_p.exists()) else None,
+                        "metadata": str(meta_p) if (meta_p and meta_p.exists()) else None,
+                    })
+                if resolved:
+                    return resolved
         except Exception:
             pass
     if not RETAILACTION_EXTRACTED_DIR.exists():

@@ -481,5 +481,5 @@
       "classification_report_text": "              precision    recall  f1-score   support\n\n        take     0.9761    0.9800    0.9780       250\n         put     0.4615    0.5455    0.5000        11\n       touch     0.0000    0.0000    0.0000         3\n\n    accuracy                         0.9508       264\n   macro avg     0.4792    0.5085    0.4927       264\nweighted avg     0.9436    0.9508    0.9470       264\n"
     }
   },
-  "selected_best_weights": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\models\\retailaction_best.pt"
+  "selected_best_weights": "models/retailaction_best.pt"
 }

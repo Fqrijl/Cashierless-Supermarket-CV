@@ -1,8 +1,7 @@
-"""Download RPC and RetailAction dataset artifacts strictly onto Drive D:.
+"""Download RPC and RetailAction dataset artifacts into the project directory.
 
 All Hugging Face caches, Xet caches, and temporary directories are explicitly
-redirected to `D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\.cache` before importing
-`huggingface_hub`, ensuring Drive C: is never used for caches or downloads.
+redirected to `<project_root>/.cache` before importing `huggingface_hub`.
 """
 
 from __future__ import annotations
@@ -14,7 +13,7 @@ import sys
 import time
 from pathlib import Path
 
-PROJECT_ROOT = Path(r"D:\.vscode\tugas\SM5\PCD\UAS")
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
 CACHE_ROOT = PROJECT_ROOT / ".cache"
 HF_HOME = CACHE_ROOT / "hf"
 HF_HUB_CACHE = HF_HOME / "hub"
@@ -65,11 +64,10 @@ RETAILACTION_PHASE2_FILES = [
 
 
 def print_disk_status(tag: str = "") -> tuple[float, float]:
-    c_free = shutil.disk_usage("C:\\").free / (1024**3)
-    d_free = shutil.disk_usage("D:\\").free / (1024**3)
+    free_gb = shutil.disk_usage(PROJECT_ROOT.anchor or str(PROJECT_ROOT)).free / (1024**3)
     prefix = f"[{tag}] " if tag else ""
-    print(f"{prefix}Disk Free -> C: {c_free:.2f} GB | D: {d_free:.2f} GB", flush=True)
-    return c_free, d_free
+    print(f"{prefix}Disk Free ({PROJECT_ROOT.anchor or PROJECT_ROOT}) -> {free_gb:.2f} GB", flush=True)
+    return free_gb, free_gb
 
 
 def download_file(
