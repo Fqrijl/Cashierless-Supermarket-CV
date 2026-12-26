@@ -18,13 +18,20 @@ data/
 *.onnx
 !models/README.md
 
-# Local SQLite runtime DB & temp videos/previews
+# Local report PDF (submitted separately, not uploaded to GitHub)
+report/
+
+# Local SQLite runtime DB & heavy videos (keep lightweight showcase .webm videos for cloud demo)
 *.db
 *.sqlite3
 *.mp4
 *.avi
 *.webm
-outputs/simulation/story_scenes/
+!outputs/simulation/cashierless_full_workflow_demo.webm
+!outputs/simulation/story_scenes/*.webm
+!outputs/rpc/rpc_tracking_bytetrack.webm
+!outputs/rpc/rpc_tracking_botsort.webm
+outputs/simulation/story_scenes/*.png
 !outputs/figures/*.png
 !outputs/figures/*.jpg
 

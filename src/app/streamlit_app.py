@@ -1041,6 +1041,24 @@ def _build_story_stages(manifest: dict[str, Any]) -> list[dict[str, Any]]:
     ]
 
 
+def _resolve_repo_path(path_str: Optional[str]) -> Optional[Path]:
+    """Resolve relative POSIX paths (or legacy Windows absolute paths) cross-platform."""
+    if not path_str:
+        return None
+    p = Path(path_str)
+    if p.exists():
+        return p
+    rel = _PROJECT_ROOT / path_str.replace("\\", "/")
+    if rel.exists():
+        return rel
+    # Fallback by filename inside simulation output folders
+    name = Path(path_str.replace("\\", "/")).name
+    for cand in (SIMULATION_OUTPUT_DIR / name, SIMULATION_OUTPUT_DIR / "story_scenes" / name):
+        if cand.exists():
+            return cand
+    return rel
+
+
 def render_tab_storytelling_demo() -> None:
     st.subheader("Demo Full Workflow End-to-End")
     st.caption(
@@ -1051,7 +1069,8 @@ def render_tab_storytelling_demo() -> None:
     manifest_path = SIMULATION_OUTPUT_DIR / "storytelling_manifest.json"
     manifest = _read_json_safe(manifest_path)
 
-    if manifest is None or not Path(manifest.get("full_video", "")).exists():
+    full_video_path = _resolve_repo_path(manifest.get("full_video"))
+    if manifest is None or full_video_path is None or not full_video_path.exists():
         st.warning(
             "Video storytelling end-to-end belum tersedia di `outputs/simulation/cashierless_full_workflow_demo.webm`."
         )
@@ -1068,7 +1087,6 @@ def render_tab_storytelling_demo() -> None:
         return
 
     stages = _build_story_stages(manifest)
-    full_video_path = Path(manifest["full_video"])
 
     story_mode = st.radio(
         "Mode Presentasi",
@@ -1163,9 +1181,9 @@ def render_tab_storytelling_demo() -> None:
         col_vid, col_side = st.columns([1.5, 1.0], gap="large")
 
         with col_vid:
-            vid_path_str = active.get("video")
-            if vid_path_str and Path(vid_path_str).exists():
-                st.video(Path(vid_path_str).read_bytes(), format="video/webm")
+            vid_path = _resolve_repo_path(active.get("video"))
+            if vid_path is not None and vid_path.exists():
+                st.video(vid_path.read_bytes(), format="video/webm")
             else:
                 st.info("Video adegan belum ditemukan.")
 
@@ -1249,6 +1267,12 @@ def render_tab_storytelling_demo() -> None:
         st.markdown("#### Log Audit Perjalanan Pelanggan (Tahap 1 s.d. Saat Ini)")
         cum_logs = [stages[k]["event_log"] for k in range(cur_idx + 1)]
         st.dataframe(cum_logs, use_container_width=True, hide_index=True)
+
+    st.caption(
+        "Atribusi dataset demonstrasi: **RetailAction** oleh Standard Cognition "
+        "(Standard.AI Dataset License, Copyright © Standard Corp. — `NOTICE.txt` & `docs/RETAILACTION_LICENSE.txt`) "
+        "dan **RPC** (CC BY-NC-SA 4.0)."
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -1435,15 +1459,53 @@ def render_tab_product_detection(db: StoreDatabase) -> None:
     )
 
     model, load_err = load_yolo_model(str(RPC_YOLO_WEIGHTS))
+    bt_mp4 = RPC_OUTPUT_DIR / "rpc_tracking_bytetrack.mp4"
+    bs_mp4 = RPC_OUTPUT_DIR / "rpc_tracking_botsort.mp4"
+    raw_mp4 = RPC_OUTPUT_DIR / "rpc_tracking_benchmark_input.mp4"
+    bt_webm_file = RPC_OUTPUT_DIR / "rpc_tracking_bytetrack.webm"
+    bs_webm_file = RPC_OUTPUT_DIR / "rpc_tracking_botsort.webm"
+    has_demo_video = bt_webm_file.exists() or bt_mp4.exists()
+
+    def _render_tracking_demo_videos() -> None:
+        st.markdown("#### Putar Video Hasil Deteksi YOLO11s + Object Tracking (90 Frame @ 15 FPS)")
+        vc1, vc2 = st.columns(2)
+        with vc1:
+            st.markdown("**ByteTrack + YOLO11s** *(MOTA 0,9938 | 1 ID Switch | 31,44 FPS)*")
+            bt_webm = bt_webm_file.read_bytes() if bt_webm_file.exists() else (_transcode_video_to_webm(bt_mp4) if bt_mp4.exists() else None)
+            if bt_webm:
+                st.video(bt_webm, format="video/webm")
+            elif bt_mp4.exists():
+                st.video(str(bt_mp4))
+            else:
+                st.info("Video demo ByteTrack belum tersedia.")
+        with vc2:
+            if bs_webm_file.exists() or bs_mp4.exists():
+                st.markdown("**BoT-SORT + YOLO11s** *(MOTA 0,9901 | 3 ID Switch | 31,63 FPS)*")
+                bs_webm = bs_webm_file.read_bytes() if bs_webm_file.exists() else (_transcode_video_to_webm(bs_mp4) if bs_mp4.exists() else None)
+                if bs_webm:
+                    st.video(bs_webm, format="video/webm")
+                elif bs_mp4.exists():
+                    st.video(str(bs_mp4))
+            elif raw_mp4.exists():
+                st.markdown("**Video Input Asli**")
+                raw_webm = _transcode_video_to_webm(raw_mp4)
+                if raw_webm:
+                    st.video(raw_webm, format="video/webm")
+
+        track_json = _read_json_safe(RPC_OUTPUT_DIR / "tracking_benchmark.json")
+        if track_json and track_json.get("trackers"):
+            st.markdown("#### Ringkasan Metrik Tracking Video Ini")
+            st.dataframe(list(track_json["trackers"].values()), use_container_width=True, hide_index=True)
+
     if model is None:
-        st.warning(
-            f"**Model YOLO RPC belum tersedia.** {load_err}\n\n"
-            "Jalankan pelatihan model terlebih dahulu agar bobot tersimpan di "
-            "`models/rpc_yolo_best.pt`, misalnya:\n"
-            "```powershell\n"
-            ".venv\\Scripts\\python.exe src/rpc/train_eval_yolo.py\n"
-            "```"
+        st.info(
+            f"**Mode Demo Cloud / Tanpa Bobot Live:** {load_err} "
+            "Inferensi *live* pada gambar/video unggahan memerlukan file lokal `models/rpc_yolo_best.pt` "
+            "(lihat panduan clone & setup di `README.md`). Di bawah ini Anda tetap dapat memutar "
+            "**video hasil deteksi & tracking YOLO11s asli**."
         )
+        if has_demo_video:
+            _render_tracking_demo_videos()
         with st.expander("Lihat 17 Meta-Kategori Produk RPC yang Didukung"):
             catalog_rows = [
                 {
@@ -1479,44 +1541,13 @@ def render_tab_product_detection(db: StoreDatabase) -> None:
     )
 
     if mode == "Video Demo Tracking RPC Lokal (ByteTrack & BoT-SORT)":
-        bt_mp4 = RPC_OUTPUT_DIR / "rpc_tracking_bytetrack.mp4"
-        bs_mp4 = RPC_OUTPUT_DIR / "rpc_tracking_botsort.mp4"
-        raw_mp4 = RPC_OUTPUT_DIR / "rpc_tracking_benchmark_input.mp4"
-        if not bt_mp4.exists():
+        if not has_demo_video:
             st.info(
                 "Video benchmark tracking lokal belum tersedia. Jalankan `src/rpc/track_demo.py` "
                 "atau pilih mode unggah video di atas."
             )
         else:
-            st.markdown("#### Putar Video Hasil Deteksi YOLO11s + Object Tracking (90 Frame @ 15 FPS)")
-            vc1, vc2 = st.columns(2)
-            with vc1:
-                st.markdown("**ByteTrack + YOLO11s** *(MOTA 0,9938 | 1 ID Switch | 31,44 FPS)*")
-                bt_webm_file = RPC_OUTPUT_DIR / "rpc_tracking_bytetrack.webm"
-                bt_webm = bt_webm_file.read_bytes() if bt_webm_file.exists() else _transcode_video_to_webm(bt_mp4)
-                if bt_webm:
-                    st.video(bt_webm, format="video/webm")
-                else:
-                    st.video(str(bt_mp4))
-            with vc2:
-                if bs_mp4.exists():
-                    st.markdown("**BoT-SORT + YOLO11s** *(MOTA 0,9901 | 3 ID Switch | 31,63 FPS)*")
-                    bs_webm_file = RPC_OUTPUT_DIR / "rpc_tracking_botsort.webm"
-                    bs_webm = bs_webm_file.read_bytes() if bs_webm_file.exists() else _transcode_video_to_webm(bs_mp4)
-                    if bs_webm:
-                        st.video(bs_webm, format="video/webm")
-                    else:
-                        st.video(str(bs_mp4))
-                elif raw_mp4.exists():
-                    st.markdown("**Video Input Asli**")
-                    raw_webm = _transcode_video_to_webm(raw_mp4)
-                    if raw_webm:
-                        st.video(raw_webm, format="video/webm")
-
-            track_json = _read_json_safe(RPC_OUTPUT_DIR / "tracking_benchmark.json")
-            if track_json and track_json.get("trackers"):
-                st.markdown("#### Ringkasan Metrik Tracking Video Ini")
-                st.dataframe(list(track_json["trackers"].values()), use_container_width=True, hide_index=True)
+            _render_tracking_demo_videos()
 
     elif mode in ("Unggah Gambar Checkout", "Sampel Test RPC Lokal"):
         img_bgr: Any = None

@@ -1,15 +1,15 @@
 {
-  "full_video": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\outputs\\simulation\\cashierless_full_workflow_demo.webm",
+  "full_video": "outputs/simulation/cashierless_full_workflow_demo.webm",
   "total_frames": 260,
   "fps": 10.0,
   "duration_sec": 26.0,
   "clips_used": {
     "walking": {
       "clip_dir": "000007",
-      "video": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\outputs\\simulation\\story_scenes\\scene2_walking.webm"
+      "video": "outputs/simulation/story_scenes/scene2_walking.webm"
     },
     "tracking": {
-      "video": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\outputs\\simulation\\story_scenes\\scene3_yolo_tracking.webm"
+      "video": "outputs/simulation/story_scenes/scene3_yolo_tracking.webm"
     },
     "take_1": {
       "clip_dir": "000001",
@@ -33,7 +33,7 @@
           0.6875
         ]
       },
-      "video": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\outputs\\simulation\\story_scenes\\scene4_take1.webm"
+      "video": "outputs/simulation/story_scenes/scene4_take1.webm"
     },
     "take_2": {
       "clip_dir": "000003",
@@ -57,7 +57,7 @@
           0.4375
         ]
       },
-      "video": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\outputs\\simulation\\story_scenes\\scene5_take2.webm"
+      "video": "outputs/simulation/story_scenes/scene5_take2.webm"
     },
     "touch": {
       "clip_dir": "000550",
@@ -81,7 +81,7 @@
           0.15625
         ]
       },
-      "video": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\outputs\\simulation\\story_scenes\\scene6_touch.webm"
+      "video": "outputs/simulation/story_scenes/scene6_touch.webm"
     },
     "put": {
       "clip_dir": "000095",
@@ -105,14 +105,14 @@
           0.6875
         ]
       },
-      "video": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\outputs\\simulation\\story_scenes\\scene7_put.webm"
+      "video": "outputs/simulation/story_scenes/scene7_put.webm"
     },
     "qr": {
-      "video": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\outputs\\simulation\\story_scenes\\scene1_qr_checkin.webm",
+      "video": "outputs/simulation/story_scenes/scene1_qr_checkin.webm",
       "payload": "CUSTOMER:CUST-001:TK01-8F3A9C21"
     },
     "checkout": {
-      "video": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\outputs\\simulation\\story_scenes\\scene8_checkout.webm"
+      "video": "outputs/simulation/story_scenes/scene8_checkout.webm"
     }
   }
 }

@@ -1126,7 +1126,9 @@ def build_report_pdf(drive_link_text: str = "[Tautan Google Drive Notebook .ipyn
         ["Komponen", "Lokasi / Tautan"],
         [
             ["Notebook Utama (.ipynb)", "notebooks/Cashierless_Supermarket_YOLO_RetailAction.ipynb (lengkap 8 langkah + gambar tertanam)"],
-            ["Tautan Google Drive (.ipynb)", drive_link_text],
+            ["Tautan Google Colab (.ipynb)", f"<font size='8.3'><u>{drive_link_text}</u></font>"],
+            ["Repository GitHub", "<font size='8.3'><u>https://github.com/Fqrijl/Cashierless-Supermarket-CV</u></font>"],
+            ["Arsip Dataset (Google Drive)", "<font size='8.3'><u>https://drive.google.com/drive/folders/1NK5H8O1eNXK-vCTrEezx-CmxAvfdRUC1</u></font>"],
             ["Aplikasi Web Demo", "src/app/streamlit_app.py (Streamlit + SQLite + OpenCV QR Scanner)"],
             ["Modul RPC (YOLO + Tracking)", "src/rpc/prepare_rpc_yolo.py, src/rpc/train_eval_yolo.py, src/rpc/track_demo.py"],
             ["Modul RetailAction (HOI)", "src/retailaction/prepare_retailaction.py, src/retailaction/train_eval_hoi.py"],
@@ -1198,5 +1200,5 @@ elif candidate_action == "put" and db.get_cart_qty(session_id, sku_id) > 0:
 
 if __name__ == "__main__":
     import sys
-    link = sys.argv[1] if len(sys.argv) > 1 else "[Tautan Google Drive Notebook .ipynb — Diisi Setelah Upload Manual]"
+    link = sys.argv[1] if len(sys.argv) > 1 else "https://colab.research.google.com/drive/1Ksk-oYX5otFmz4hDgabBP_pdc8tt8jSg"
     build_report_pdf(link)

@@ -1,4 +1,4 @@
-# Cashierless Supermarket Berbasis Computer Vision (Konsep Amazon Go)
+# Cashierless Supermarket Berbasis Computer Vision 
 
 Studi Kasus Ujian Akhir Semester (UAS) — Mata Kuliah Pengolahan Citra Digital (PCD)  
 **Penyusun:** Fiqri Arrijal (`F1E324009`)  
@@ -47,9 +47,6 @@ Proyek ini mengimplementasikan simulasi sistem **Cashierless Supermarket** (*Jus
 ```text
 ├── notebooks/
 │   └── Cashierless_Supermarket_YOLO_RetailAction.ipynb  # Notebook 8 langkah + gambar tertanam
-├── report/
-│   ├── assets/logo_unja.png
-│   └── Laporan_UAS_PCD_Cashierless_Supermarket_Fiqri_Arrijal.pdf
 ├── src/
 │   ├── rpc/                 # prepare_rpc_yolo.py, train_eval_yolo.py, track_demo.py
 │   ├── retailaction/        # prepare_retailaction.py, train_eval_hoi.py
@@ -98,25 +95,58 @@ Data yang **sudah diekstrak dan diproses** (siap pakai tanpa proses ekstraksi ul
   - `retailaction_processed.zip` → ekstrak ke `data/retailaction/processed/`
   - `retailaction_extracted.zip` → ekstrak ke `data/retailaction/extracted/`
 
-## Cara Menjalankan
+## Mode Online (Streamlit Community Cloud) vs Lokal
+
+### 1. Yang Langsung Jalan Penuh di Versi Online (Tanpa Setup)
+Video showcase WebM ringan (`~22 MB` total) sudah disertakan di repository agar aplikasi di **Streamlit Community Cloud** dapat memutar alur lengkap secara *online*:
+- **Tab 0 — Demo Full Workflow:** Video utuh 26 detik + 8 klip adegan interaktif (`QR Check-In → Orang Berjalan → YOLO11s+ByteTrack → TAKE #1 → TAKE #2 → TOUCH → PUT → Checkout`).
+- **Tab 1 — Check-In QR & Sesi Pelanggan:** Generator & scanner QR (`OpenCV`) + SQLite.
+- **Tab 2 — Deteksi & Tracking (Video Demo):** Pemutar video hasil **ByteTrack** & **BoT-SORT** + metrik tracking.
+- **Tab 4 — Simulasi Keranjang Virtual:** Runner Skenario 1–6 + struk digital otomatis.
+- **Tab 5 — Dashboard Evaluasi:** Metrik JSON & seluruh grafik PNG hasil eksperimen.
+
+*(Inferensi langsung **unggah gambar/video baru** pada Tab 2 dan eksplorasi 3.778 klip multi-kamera pada Tab 3 membutuhkan file bobot lokal `models/*.pt` dan folder `data/`, sehingga dijalankan secara lokal dengan langkah clone di bawah.)*
+
+## Cara Clone & Menjalankan Secara Lokal (Full Fitur + GPU)
 
 ```bash
-# 1. Aktifkan virtual environment (Python 3.12 + PyTorch CUDA 12.4)
-.\.venv\Scripts\activate
+# 1. Clone repository GitHub
+git clone https://github.com/Fqrijl/Cashierless-Supermarket-CV.git
+cd Cashierless-Supermarket-CV
 
-# 2. (Opsional) Unduh & siapkan dataset jika belum tersedia di folder data/
+# 2. Buat & aktifkan virtual environment (Python 3.12 disarankan)
+python -m venv .venv
+.\.venv\Scripts\activate          # Windows PowerShell
+# source .venv/bin/activate       # Linux / macOS
+
+# 3. Install dependensi (gunakan PyTorch CUDA 12.4 jika memiliki GPU NVIDIA)
+pip install -r requirements.txt
+
+# 4. Unduh dataset (pilih salah satu opsi):
+#    Opsi A — Unduh cepat arsip hasil ekstrak dari Google Drive:
+#      https://drive.google.com/drive/folders/1NK5H8O1eNXK-vCTrEezx-CmxAvfdRUC1
+#      Ekstrak:
+#        - rpc_yolo_dataset.zip       -> data/rpc/yolo_dataset/
+#        - retailaction_processed.zip -> data/retailaction/processed/
+#        - retailaction_extracted.zip -> data/retailaction/extracted/
+#
+#    Opsi B — Unduh ulang otomatis dari sumber resmi Hugging Face:
 python scripts/download_datasets.py
 python src/rpc/prepare_rpc_yolo.py
 python src/retailaction/prepare_retailaction.py
 
-# 3. Jalankan aplikasi demo interaktif Streamlit
+# 5. (Opsional) Latih ulang model untuk mengaktifkan inferensi live di Tab 2 & Tab 3
+python src/rpc/train_eval_yolo.py
+python src/retailaction/train_eval_hoi.py
+
+# 6. Jalankan aplikasi web interaktif Streamlit
 streamlit run src/app/streamlit_app.py
 
-# 4. Regenerasi notebook .ipynb atau laporan PDF (opsional, masukkan link Drive)
+# 7. Regenerasi notebook .ipynb atau laporan PDF (opsional)
 python scripts/build_notebook.py
-python scripts/build_report_pdf.py "https://drive.google.com/file/d/..."
+python scripts/build_report_pdf.py "https://colab.research.google.com/drive/1Ksk-oYX5otFmz4hDgabBP_pdc8tt8jSg"
 ```
 
 ## Lisensi & Atribusi Dataset
 - **RPC Dataset:** CC BY-NC-SA 4.0 — Wei et al. (2019, 2022).
-- **RetailAction Dataset:** *This Dataset is licensed under the Standard.AI Dataset License, Copyright © Standard Corp. All Rights Reserved.* — Mazzini et al. (ICCV 2025 Workshops). Lihat [NOTICE.txt](NOTICE.txt).
+- **RetailAction Dataset:** *This Dataset is licensed under the Standard.AI Dataset License, Copyright © Standard Corp. All Rights Reserved.* — Mazzini et al. (ICCV 2025 Workshops). Lihat [NOTICE.txt](NOTICE.txt) dan salinan lisensi lengkap di [docs/RETAILACTION_LICENSE.txt](docs/RETAILACTION_LICENSE.txt).
