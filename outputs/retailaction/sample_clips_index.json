@@ -1,0 +1,876 @@
+[
+  {
+    "label": "touch",
+    "all_labels": [
+      "put",
+      "take",
+      "touch"
+    ],
+    "display": "[TOUCH] test\\test\\000368",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000368\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000368\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000368\\metadata.json"
+  },
+  {
+    "label": "touch",
+    "all_labels": [
+      "put",
+      "take",
+      "touch"
+    ],
+    "display": "[TOUCH] test\\test\\000550",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000550\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000550\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000550\\metadata.json"
+  },
+  {
+    "label": "touch",
+    "all_labels": [
+      "put",
+      "take",
+      "touch"
+    ],
+    "display": "[TOUCH] test\\test\\000852",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000852\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000852\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000852\\metadata.json"
+  },
+  {
+    "label": "touch",
+    "all_labels": [
+      "touch"
+    ],
+    "display": "[TOUCH] test\\test\\000951",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000951\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000951\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000951\\metadata.json"
+  },
+  {
+    "label": "touch",
+    "all_labels": [
+      "put",
+      "take",
+      "touch"
+    ],
+    "display": "[TOUCH] test\\test\\001054",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\001054\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\001054\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\001054\\metadata.json"
+  },
+  {
+    "label": "touch",
+    "all_labels": [
+      "take",
+      "touch"
+    ],
+    "display": "[TOUCH] test\\test\\001591",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\001591\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\001591\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\001591\\metadata.json"
+  },
+  {
+    "label": "touch",
+    "all_labels": [
+      "put",
+      "touch"
+    ],
+    "display": "[TOUCH] test\\test\\002261",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\002261\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\002261\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\002261\\metadata.json"
+  },
+  {
+    "label": "touch",
+    "all_labels": [
+      "take",
+      "touch"
+    ],
+    "display": "[TOUCH] validation\\validation\\000028",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\validation\\validation\\000028\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\validation\\validation\\000028\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\validation\\validation\\000028\\metadata.json"
+  },
+  {
+    "label": "touch",
+    "all_labels": [
+      "put",
+      "touch"
+    ],
+    "display": "[TOUCH] validation\\validation\\000265",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\validation\\validation\\000265\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\validation\\validation\\000265\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\validation\\validation\\000265\\metadata.json"
+  },
+  {
+    "label": "touch",
+    "all_labels": [
+      "take",
+      "touch"
+    ],
+    "display": "[TOUCH] validation\\validation\\000427",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\validation\\validation\\000427\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\validation\\validation\\000427\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\validation\\validation\\000427\\metadata.json"
+  },
+  {
+    "label": "put",
+    "all_labels": [
+      "put"
+    ],
+    "display": "[PUT] test\\test\\000095",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000095\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000095\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000095\\metadata.json"
+  },
+  {
+    "label": "put",
+    "all_labels": [
+      "put",
+      "take"
+    ],
+    "display": "[PUT] test\\test\\000129",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000129\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000129\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000129\\metadata.json"
+  },
+  {
+    "label": "put",
+    "all_labels": [
+      "put",
+      "take"
+    ],
+    "display": "[PUT] test\\test\\000149",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000149\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000149\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000149\\metadata.json"
+  },
+  {
+    "label": "put",
+    "all_labels": [
+      "put",
+      "take"
+    ],
+    "display": "[PUT] test\\test\\000345",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000345\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000345\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000345\\metadata.json"
+  },
+  {
+    "label": "put",
+    "all_labels": [
+      "put"
+    ],
+    "display": "[PUT] test\\test\\000420",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000420\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000420\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000420\\metadata.json"
+  },
+  {
+    "label": "put",
+    "all_labels": [
+      "put",
+      "take"
+    ],
+    "display": "[PUT] test\\test\\000447",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000447\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000447\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000447\\metadata.json"
+  },
+  {
+    "label": "put",
+    "all_labels": [
+      "put"
+    ],
+    "display": "[PUT] test\\test\\000474",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000474\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000474\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000474\\metadata.json"
+  },
+  {
+    "label": "put",
+    "all_labels": [
+      "put"
+    ],
+    "display": "[PUT] test\\test\\000558",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000558\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000558\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000558\\metadata.json"
+  },
+  {
+    "label": "put",
+    "all_labels": [
+      "put"
+    ],
+    "display": "[PUT] test\\test\\000572",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000572\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000572\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000572\\metadata.json"
+  },
+  {
+    "label": "put",
+    "all_labels": [
+      "put"
+    ],
+    "display": "[PUT] test\\test\\000574",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000574\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000574\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000574\\metadata.json"
+  },
+  {
+    "label": "put",
+    "all_labels": [
+      "put",
+      "take"
+    ],
+    "display": "[PUT] test\\test\\000643",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000643\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000643\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000643\\metadata.json"
+  },
+  {
+    "label": "put",
+    "all_labels": [
+      "put"
+    ],
+    "display": "[PUT] test\\test\\000678",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000678\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000678\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000678\\metadata.json"
+  },
+  {
+    "label": "put",
+    "all_labels": [
+      "put",
+      "take"
+    ],
+    "display": "[PUT] test\\test\\000732",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000732\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000732\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000732\\metadata.json"
+  },
+  {
+    "label": "put",
+    "all_labels": [
+      "put",
+      "take"
+    ],
+    "display": "[PUT] test\\test\\000861",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000861\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000861\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000861\\metadata.json"
+  },
+  {
+    "label": "put",
+    "all_labels": [
+      "put"
+    ],
+    "display": "[PUT] test\\test\\000985",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000985\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000985\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000985\\metadata.json"
+  },
+  {
+    "label": "put",
+    "all_labels": [
+      "put"
+    ],
+    "display": "[PUT] test\\test\\001009",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\001009\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\001009\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\001009\\metadata.json"
+  },
+  {
+    "label": "put",
+    "all_labels": [
+      "put"
+    ],
+    "display": "[PUT] test\\test\\001166",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\001166\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\001166\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\001166\\metadata.json"
+  },
+  {
+    "label": "put",
+    "all_labels": [
+      "put"
+    ],
+    "display": "[PUT] test\\test\\001181",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\001181\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\001181\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\001181\\metadata.json"
+  },
+  {
+    "label": "put",
+    "all_labels": [
+      "put"
+    ],
+    "display": "[PUT] test\\test\\001195",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\001195\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\001195\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\001195\\metadata.json"
+  },
+  {
+    "label": "put",
+    "all_labels": [
+      "put",
+      "take"
+    ],
+    "display": "[PUT] test\\test\\001220",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\001220\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\001220\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\001220\\metadata.json"
+  },
+  {
+    "label": "put",
+    "all_labels": [
+      "put",
+      "take"
+    ],
+    "display": "[PUT] test\\test\\001229",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\001229\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\001229\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\001229\\metadata.json"
+  },
+  {
+    "label": "put",
+    "all_labels": [
+      "put"
+    ],
+    "display": "[PUT] test\\test\\001234",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\001234\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\001234\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\001234\\metadata.json"
+  },
+  {
+    "label": "put",
+    "all_labels": [
+      "put",
+      "take"
+    ],
+    "display": "[PUT] test\\test\\001246",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\001246\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\001246\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\001246\\metadata.json"
+  },
+  {
+    "label": "put",
+    "all_labels": [
+      "put"
+    ],
+    "display": "[PUT] test\\test\\001299",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\001299\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\001299\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\001299\\metadata.json"
+  },
+  {
+    "label": "put",
+    "all_labels": [
+      "put",
+      "take"
+    ],
+    "display": "[PUT] test\\test\\001314",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\001314\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\001314\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\001314\\metadata.json"
+  },
+  {
+    "label": "take",
+    "all_labels": [
+      "take"
+    ],
+    "display": "[TAKE] test\\test\\000001",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000001\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000001\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000001\\metadata.json"
+  },
+  {
+    "label": "take",
+    "all_labels": [
+      "take"
+    ],
+    "display": "[TAKE] test\\test\\000003",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000003\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000003\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000003\\metadata.json"
+  },
+  {
+    "label": "take",
+    "all_labels": [
+      "take"
+    ],
+    "display": "[TAKE] test\\test\\000004",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000004\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000004\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000004\\metadata.json"
+  },
+  {
+    "label": "take",
+    "all_labels": [
+      "take"
+    ],
+    "display": "[TAKE] test\\test\\000005",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000005\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000005\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000005\\metadata.json"
+  },
+  {
+    "label": "take",
+    "all_labels": [
+      "take"
+    ],
+    "display": "[TAKE] test\\test\\000006",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000006\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000006\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000006\\metadata.json"
+  },
+  {
+    "label": "take",
+    "all_labels": [
+      "take"
+    ],
+    "display": "[TAKE] test\\test\\000008",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000008\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000008\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000008\\metadata.json"
+  },
+  {
+    "label": "take",
+    "all_labels": [
+      "take"
+    ],
+    "display": "[TAKE] test\\test\\000009",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000009\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000009\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000009\\metadata.json"
+  },
+  {
+    "label": "take",
+    "all_labels": [
+      "take"
+    ],
+    "display": "[TAKE] test\\test\\000010",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000010\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000010\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000010\\metadata.json"
+  },
+  {
+    "label": "take",
+    "all_labels": [
+      "take"
+    ],
+    "display": "[TAKE] test\\test\\000011",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000011\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000011\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000011\\metadata.json"
+  },
+  {
+    "label": "take",
+    "all_labels": [
+      "take"
+    ],
+    "display": "[TAKE] test\\test\\000013",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000013\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000013\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000013\\metadata.json"
+  },
+  {
+    "label": "take",
+    "all_labels": [
+      "take"
+    ],
+    "display": "[TAKE] test\\test\\000014",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000014\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000014\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000014\\metadata.json"
+  },
+  {
+    "label": "take",
+    "all_labels": [
+      "take"
+    ],
+    "display": "[TAKE] test\\test\\000015",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000015\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000015\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000015\\metadata.json"
+  },
+  {
+    "label": "take",
+    "all_labels": [
+      "take"
+    ],
+    "display": "[TAKE] test\\test\\000016",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000016\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000016\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000016\\metadata.json"
+  },
+  {
+    "label": "take",
+    "all_labels": [
+      "take"
+    ],
+    "display": "[TAKE] test\\test\\000017",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000017\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000017\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000017\\metadata.json"
+  },
+  {
+    "label": "take",
+    "all_labels": [
+      "take"
+    ],
+    "display": "[TAKE] test\\test\\000018",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000018\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000018\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000018\\metadata.json"
+  },
+  {
+    "label": "take",
+    "all_labels": [
+      "take"
+    ],
+    "display": "[TAKE] test\\test\\000019",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000019\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000019\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000019\\metadata.json"
+  },
+  {
+    "label": "take",
+    "all_labels": [
+      "take"
+    ],
+    "display": "[TAKE] test\\test\\000020",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000020\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000020\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000020\\metadata.json"
+  },
+  {
+    "label": "take",
+    "all_labels": [
+      "take"
+    ],
+    "display": "[TAKE] test\\test\\000021",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000021\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000021\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000021\\metadata.json"
+  },
+  {
+    "label": "take",
+    "all_labels": [
+      "take"
+    ],
+    "display": "[TAKE] test\\test\\000022",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000022\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000022\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000022\\metadata.json"
+  },
+  {
+    "label": "take",
+    "all_labels": [
+      "take"
+    ],
+    "display": "[TAKE] test\\test\\000023",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000023\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000023\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000023\\metadata.json"
+  },
+  {
+    "label": "take",
+    "all_labels": [
+      "take"
+    ],
+    "display": "[TAKE] test\\test\\000025",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000025\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000025\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000025\\metadata.json"
+  },
+  {
+    "label": "take",
+    "all_labels": [
+      "take"
+    ],
+    "display": "[TAKE] test\\test\\000026",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000026\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000026\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000026\\metadata.json"
+  },
+  {
+    "label": "take",
+    "all_labels": [
+      "take"
+    ],
+    "display": "[TAKE] test\\test\\000027",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000027\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000027\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000027\\metadata.json"
+  },
+  {
+    "label": "take",
+    "all_labels": [
+      "take"
+    ],
+    "display": "[TAKE] test\\test\\000028",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000028\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000028\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000028\\metadata.json"
+  },
+  {
+    "label": "take",
+    "all_labels": [
+      "take"
+    ],
+    "display": "[TAKE] test\\test\\000029",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000029\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000029\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000029\\metadata.json"
+  },
+  {
+    "label": "no_action",
+    "all_labels": [
+      "no_action"
+    ],
+    "display": "[NO_ACTION] test\\test\\000000",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000000\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000000\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000000\\metadata.json"
+  },
+  {
+    "label": "no_action",
+    "all_labels": [
+      "no_action"
+    ],
+    "display": "[NO_ACTION] test\\test\\000002",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000002\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000002\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000002\\metadata.json"
+  },
+  {
+    "label": "no_action",
+    "all_labels": [
+      "no_action"
+    ],
+    "display": "[NO_ACTION] test\\test\\000007",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000007\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000007\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000007\\metadata.json"
+  },
+  {
+    "label": "no_action",
+    "all_labels": [
+      "no_action"
+    ],
+    "display": "[NO_ACTION] test\\test\\000012",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000012\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000012\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000012\\metadata.json"
+  },
+  {
+    "label": "no_action",
+    "all_labels": [
+      "no_action"
+    ],
+    "display": "[NO_ACTION] test\\test\\000024",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000024\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000024\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000024\\metadata.json"
+  },
+  {
+    "label": "no_action",
+    "all_labels": [
+      "no_action"
+    ],
+    "display": "[NO_ACTION] test\\test\\000038",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000038\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000038\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000038\\metadata.json"
+  },
+  {
+    "label": "no_action",
+    "all_labels": [
+      "no_action"
+    ],
+    "display": "[NO_ACTION] test\\test\\000043",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000043\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000043\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000043\\metadata.json"
+  },
+  {
+    "label": "no_action",
+    "all_labels": [
+      "no_action"
+    ],
+    "display": "[NO_ACTION] test\\test\\000047",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000047\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000047\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000047\\metadata.json"
+  },
+  {
+    "label": "no_action",
+    "all_labels": [
+      "no_action"
+    ],
+    "display": "[NO_ACTION] test\\test\\000060",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000060\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000060\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000060\\metadata.json"
+  },
+  {
+    "label": "no_action",
+    "all_labels": [
+      "no_action"
+    ],
+    "display": "[NO_ACTION] test\\test\\000071",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000071\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000071\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000071\\metadata.json"
+  },
+  {
+    "label": "no_action",
+    "all_labels": [
+      "no_action"
+    ],
+    "display": "[NO_ACTION] test\\test\\000075",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000075\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000075\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000075\\metadata.json"
+  },
+  {
+    "label": "no_action",
+    "all_labels": [
+      "no_action"
+    ],
+    "display": "[NO_ACTION] test\\test\\000076",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000076\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000076\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000076\\metadata.json"
+  },
+  {
+    "label": "no_action",
+    "all_labels": [
+      "no_action"
+    ],
+    "display": "[NO_ACTION] test\\test\\000094",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000094\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000094\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000094\\metadata.json"
+  },
+  {
+    "label": "no_action",
+    "all_labels": [
+      "no_action"
+    ],
+    "display": "[NO_ACTION] test\\test\\000118",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000118\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000118\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000118\\metadata.json"
+  },
+  {
+    "label": "no_action",
+    "all_labels": [
+      "no_action"
+    ],
+    "display": "[NO_ACTION] test\\test\\000122",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000122\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000122\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000122\\metadata.json"
+  },
+  {
+    "label": "no_action",
+    "all_labels": [
+      "no_action"
+    ],
+    "display": "[NO_ACTION] test\\test\\000125",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000125\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000125\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000125\\metadata.json"
+  },
+  {
+    "label": "no_action",
+    "all_labels": [
+      "no_action"
+    ],
+    "display": "[NO_ACTION] test\\test\\000127",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000127\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000127\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000127\\metadata.json"
+  },
+  {
+    "label": "no_action",
+    "all_labels": [
+      "no_action"
+    ],
+    "display": "[NO_ACTION] test\\test\\000128",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000128\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000128\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000128\\metadata.json"
+  },
+  {
+    "label": "no_action",
+    "all_labels": [
+      "no_action"
+    ],
+    "display": "[NO_ACTION] test\\test\\000134",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000134\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000134\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000134\\metadata.json"
+  },
+  {
+    "label": "no_action",
+    "all_labels": [
+      "no_action"
+    ],
+    "display": "[NO_ACTION] test\\test\\000136",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000136\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000136\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000136\\metadata.json"
+  },
+  {
+    "label": "no_action",
+    "all_labels": [
+      "no_action"
+    ],
+    "display": "[NO_ACTION] test\\test\\000138",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000138\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000138\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000138\\metadata.json"
+  },
+  {
+    "label": "no_action",
+    "all_labels": [
+      "no_action"
+    ],
+    "display": "[NO_ACTION] test\\test\\000143",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000143\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000143\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000143\\metadata.json"
+  },
+  {
+    "label": "no_action",
+    "all_labels": [
+      "no_action"
+    ],
+    "display": "[NO_ACTION] test\\test\\000175",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000175\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000175\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000175\\metadata.json"
+  },
+  {
+    "label": "no_action",
+    "all_labels": [
+      "no_action"
+    ],
+    "display": "[NO_ACTION] test\\test\\000181",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000181\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000181\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000181\\metadata.json"
+  },
+  {
+    "label": "no_action",
+    "all_labels": [
+      "no_action"
+    ],
+    "display": "[NO_ACTION] test\\test\\000186",
+    "rank0": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000186\\rank0_video.mp4",
+    "rank1": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000186\\rank1_video.mp4",
+    "metadata": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\data\\retailaction\\extracted\\test\\test\\000186\\metadata.json"
+  }
+]

@@ -1,0 +1,132 @@
+{
+  "dataset": "RPC (Retail Product Checkout) - benjamintli/retail-product-checkout",
+  "license": "CC BY-NC-SA 4.0",
+  "bbox_format_detected": "xywh",
+  "num_original_skus": 200,
+  "num_meta_categories": 17,
+  "meta_categories": [
+    "puffed_food",
+    "dried_fruit",
+    "dried_food",
+    "instant_drink",
+    "instant_noodles",
+    "dessert",
+    "drink",
+    "alcohol",
+    "milk",
+    "canned_food",
+    "chocolate",
+    "gum",
+    "candy",
+    "seasoner",
+    "personal_hygiene",
+    "tissue",
+    "stationery"
+  ],
+  "resize_max_side": 960,
+  "seed": 42,
+  "exemplar_domain_eda": {
+    "shard_file": "train-00000-of-00019.parquet",
+    "shard_total_rows": 2829,
+    "sampled_rows": 500,
+    "avg_objects_per_image": 1.0,
+    "sample_image_resolution": [
+      2592,
+      1944
+    ],
+    "top_meta_categories_in_sample": [
+      [
+        "canned_food",
+        318
+      ],
+      [
+        "milk",
+        160
+      ],
+      [
+        "drink",
+        22
+      ]
+    ]
+  },
+  "splits": {
+    "train": {
+      "images": 4800,
+      "instances": 59134,
+      "avg_objects_per_image": 12.32,
+      "min_objects_per_image": 4,
+      "max_objects_per_image": 20,
+      "class_counts": {
+        "instant_noodles": 3672,
+        "dessert": 5359,
+        "drink": 4817,
+        "milk": 3186,
+        "puffed_food": 3829,
+        "candy": 3049,
+        "alcohol": 3148,
+        "instant_drink": 2919,
+        "chocolate": 3613,
+        "gum": 2454,
+        "tissue": 5634,
+        "personal_hygiene": 3034,
+        "canned_food": 3508,
+        "dried_food": 2535,
+        "dried_fruit": 2786,
+        "stationery": 1613,
+        "seasoner": 3978
+      }
+    },
+    "val": {
+      "images": 1200,
+      "instances": 14468,
+      "avg_objects_per_image": 12.06,
+      "min_objects_per_image": 4,
+      "max_objects_per_image": 20,
+      "class_counts": {
+        "dessert": 1283,
+        "instant_noodles": 866,
+        "drink": 1224,
+        "milk": 812,
+        "chocolate": 881,
+        "instant_drink": 748,
+        "gum": 633,
+        "puffed_food": 934,
+        "personal_hygiene": 694,
+        "dried_food": 633,
+        "canned_food": 900,
+        "dried_fruit": 622,
+        "candy": 727,
+        "tissue": 1318,
+        "alcohol": 817,
+        "stationery": 444,
+        "seasoner": 932
+      }
+    },
+    "test": {
+      "images": 2000,
+      "instances": 14301,
+      "avg_objects_per_image": 7.15,
+      "min_objects_per_image": 3,
+      "max_objects_per_image": 11,
+      "class_counts": {
+        "dessert": 1190,
+        "chocolate": 1055,
+        "stationery": 428,
+        "drink": 987,
+        "dried_food": 585,
+        "puffed_food": 800,
+        "candy": 742,
+        "tissue": 1332,
+        "alcohol": 915,
+        "instant_noodles": 927,
+        "gum": 574,
+        "instant_drink": 934,
+        "canned_food": 749,
+        "personal_hygiene": 655,
+        "milk": 840,
+        "dried_fruit": 700,
+        "seasoner": 888
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "source_image": "rpc_test_00000.jpg",
+  "n_frames": 90,
+  "num_gt_objects": 9,
+  "trackers": {
+    "bytetrack": {
+      "tracker": "bytetrack",
+      "frames_processed": 90,
+      "fps": 31.44,
+      "total_gt_instances": 810,
+      "matched_instances": 810,
+      "detection_recall": 1.0,
+      "detection_precision": 0.9951,
+      "id_switches": 1,
+      "id_consistency": 0.9938,
+      "mota": 0.9938
+    },
+    "botsort": {
+      "tracker": "botsort",
+      "frames_processed": 90,
+      "fps": 31.63,
+      "total_gt_instances": 810,
+      "matched_instances": 810,
+      "detection_recall": 1.0,
+      "detection_precision": 0.9939,
+      "id_switches": 3,
+      "id_consistency": 0.9827,
+      "mota": 0.9901
+    }
+  }
+}

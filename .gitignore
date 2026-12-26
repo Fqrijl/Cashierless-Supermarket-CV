@@ -1,0 +1,35 @@
+# Virtual environments & caches
+.venv/
+.cache/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Raw & processed datasets (NEVER commit raw dataset media!)
+data/
+*.parquet
+*.tar
+*.tar.gz
+*.zip
+
+# Large model checkpoints (keep config/metrics, exclude heavy weights everywhere)
+*.pt
+*.pth
+*.onnx
+!models/README.md
+
+# Local SQLite runtime DB & temp videos/previews
+*.db
+*.sqlite3
+*.mp4
+*.avi
+*.webm
+outputs/simulation/story_scenes/
+!outputs/figures/*.png
+!outputs/figures/*.jpg
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

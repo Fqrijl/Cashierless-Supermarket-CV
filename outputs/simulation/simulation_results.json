@@ -1,0 +1,5523 @@
+{
+  "controlled_scenarios_1_to_6": {
+    "summary": {
+      "total_scenarios": 6,
+      "exact_cart_matches": 6,
+      "mean_item_accuracy": 1.0,
+      "mean_association_success_rate": 1.0,
+      "total_false_additions": 0,
+      "total_false_removals": 0
+    },
+    "scenarios": [
+      {
+        "scenario_id": 1,
+        "code": "scenario_1_single_take",
+        "title": "Skenario 1: Single Customer \u2014 Ambil 1 Produk (Take Single)",
+        "description": "Pelanggan CUST-001 melakukan check-in QR lalu mengambil 1 botol Teh Botol Melati (SKU-007) dari rak pendingin menuju keranjang.",
+        "expected_behavior": "Interaksi TAKE terkonfirmasi setelah stabilitas temporal & perpindahan keluar rak -> +1 SKU-007 dan struk otomatis Rp 6.500.",
+        "shelf_roi": [
+          40.0,
+          40.0,
+          600.0,
+          200.0
+        ],
+        "sessions": [
+          {
+            "customer_id": "CUST-001",
+            "customer_name": "Budi Santoso",
+            "track_id": 101,
+            "session_id": "SES-20261225204309-D775",
+            "cart": {
+              "SKU-007": 1
+            },
+            "total_amount_idr": 6500,
+            "total_items": 1
+          }
+        ],
+        "ground_truth_events": [
+          {
+            "customer_id": "CUST-001",
+            "sku_id": "SKU-007",
+            "action": "take"
+          }
+        ],
+        "decisions": [
+          {
+            "frame_idx": 1,
+            "session_id": "SES-20261225204309-D775",
+            "customer_id": "CUST-001",
+            "customer_track_id": 101,
+            "product_track_id": 201,
+            "sku_id": "SKU-007",
+            "raw_action": "no_action",
+            "confidence": 0.92,
+            "confirmed_action": "ignored_no_action",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "Tidak ada interaksi pelanggan-produk pada frame ini.",
+            "association": {
+              "associated": true,
+              "customer_track_id": 101,
+              "customer_id": "CUST-001",
+              "session_id": "SES-20261225204309-D775",
+              "product_track_id": 201,
+              "sku_id": "SKU-007",
+              "meta_category": "drink",
+              "distance_px": 100.4987562112089,
+              "iou": 0.0,
+              "score": 0.3718827736799444,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-001 (jarak=100.5px, IoU=0.00)."
+            }
+          },
+          {
+            "frame_idx": 2,
+            "session_id": "SES-20261225204309-D775",
+            "customer_id": "CUST-001",
+            "customer_track_id": 101,
+            "product_track_id": 201,
+            "sku_id": "SKU-007",
+            "raw_action": "take",
+            "confidence": 0.81,
+            "confirmed_action": "pending_temporal",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "Menunggu stabilitas temporal 'TAKE' (1/3 frame).",
+            "association": {
+              "associated": true,
+              "customer_track_id": 101,
+              "customer_id": "CUST-001",
+              "session_id": "SES-20261225204309-D775",
+              "product_track_id": 201,
+              "sku_id": "SKU-007",
+              "meta_category": "drink",
+              "distance_px": 13.152946437965905,
+              "iou": 0.0,
+              "score": 1.167794084762713,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-001 (jarak=13.2px, IoU=0.00)."
+            }
+          },
+          {
+            "frame_idx": 3,
+            "session_id": "SES-20261225204309-D775",
+            "customer_id": "CUST-001",
+            "customer_track_id": 101,
+            "product_track_id": 201,
+            "sku_id": "SKU-007",
+            "raw_action": "take",
+            "confidence": 0.86,
+            "confirmed_action": "pending_temporal",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "Menunggu stabilitas temporal 'TAKE' (2/3 frame).",
+            "association": {
+              "associated": true,
+              "customer_track_id": 101,
+              "customer_id": "CUST-001",
+              "session_id": "SES-20261225204309-D775",
+              "product_track_id": 201,
+              "sku_id": "SKU-007",
+              "meta_category": "drink",
+              "distance_px": 7.0710678118654755,
+              "iou": 0.002929427430093209,
+              "score": 1.2077099540054013,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-001 (jarak=7.1px, IoU=0.00)."
+            }
+          },
+          {
+            "frame_idx": 4,
+            "session_id": "SES-20261225204309-D775",
+            "customer_id": "CUST-001",
+            "customer_track_id": 101,
+            "product_track_id": 201,
+            "sku_id": "SKU-007",
+            "raw_action": "take",
+            "confidence": 0.86,
+            "confirmed_action": "confirmed_take",
+            "cart_modified": true,
+            "cart_delta": 1,
+            "reason": "TAKE terkonfirmasi (3 frame, conf=0.86; produk keluar dari zona rak (in_shelf_zone=False)) -> +1 SKU-007 ke keranjang virtual.",
+            "association": {
+              "associated": true,
+              "customer_track_id": 101,
+              "customer_id": "CUST-001",
+              "session_id": "SES-20261225204309-D775",
+              "product_track_id": 201,
+              "sku_id": "SKU-007",
+              "meta_category": "drink",
+              "distance_px": 3.1622776601683795,
+              "iou": 0.15132986854173036,
+              "score": 1.3286001791760724,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-001 (jarak=3.2px, IoU=0.15)."
+            }
+          },
+          {
+            "frame_idx": 5,
+            "session_id": "SES-20261225204309-D775",
+            "customer_id": "CUST-001",
+            "customer_track_id": 101,
+            "product_track_id": 201,
+            "sku_id": "SKU-007",
+            "raw_action": "take",
+            "confidence": 0.89,
+            "confirmed_action": "rejected_cooldown",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "Dalam masa cooldown (1/10 frame) untuk mencegah pencatatan ganda.",
+            "association": {
+              "associated": true,
+              "customer_track_id": 101,
+              "customer_id": "CUST-001",
+              "session_id": "SES-20261225204309-D775",
+              "product_track_id": 201,
+              "sku_id": "SKU-007",
+              "meta_category": "drink",
+              "distance_px": 2.23606797749979,
+              "iou": 0.19555555555555557,
+              "score": 1.3631356862517374,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-001 (jarak=2.2px, IoU=0.20)."
+            }
+          }
+        ],
+        "receipts": [
+          {
+            "receipt_id": "RCPT-SES-20261225204309-D775",
+            "store_name": "Cashierless Supermarket (Simulasi Amazon Go)",
+            "session_id": "SES-20261225204309-D775",
+            "customer_id": "CUST-001",
+            "customer_name": "Budi Santoso",
+            "status": "completed",
+            "already_completed": false,
+            "started_at": "2026-12-25T20:43:09+00:00",
+            "ended_at": "2026-12-25T20:43:09+00:00",
+            "duration_seconds": 0,
+            "items": [
+              {
+                "sku_id": "SKU-007",
+                "name": "Teh Botol Melati Dingin 450ml",
+                "meta_category": "drink",
+                "quantity": 1,
+                "unit_price_idr": 6500,
+                "unit_price_formatted": "Rp 6.500",
+                "subtotal_idr": 6500,
+                "subtotal_formatted": "Rp 6.500"
+              }
+            ],
+            "total_unique_skus": 1,
+            "total_items": 1,
+            "total_amount_idr": 6500,
+            "total_amount_formatted": "Rp 6.500",
+            "currency": "IDR",
+            "payment_method": "Auto-Debit Akun Pelanggan (Just Walk Out)",
+            "event_summary": {
+              "pending_temporal": 2,
+              "confirmed_take": 1,
+              "rejected_cooldown": 1
+            }
+          }
+        ],
+        "metrics": {
+          "item_accuracy": 1.0,
+          "exact_cart_match": true,
+          "false_additions": 0,
+          "false_removals": 0,
+          "missed_additions": 0,
+          "missed_removals": 0,
+          "association_success_rate": 1.0,
+          "expected_cart": {
+            "CUST-001": {
+              "SKU-007": 1
+            }
+          },
+          "predicted_cart": {
+            "CUST-001": {
+              "SKU-007": 1
+            }
+          },
+          "total_gt_events": 1,
+          "total_confirmed_takes": 1,
+          "total_confirmed_puts": 0,
+          "total_ignored_touches": 0,
+          "total_rejected_events": 1
+        },
+        "frames": [
+          {
+            "frame_idx": 1,
+            "raw_action": "no_action",
+            "confidence": 0.92,
+            "customers": [
+              {
+                "customer_id": "CUST-001",
+                "track_id": 101,
+                "bbox": [
+                  115.0,
+                  220.0,
+                  205.0,
+                  360.0
+                ],
+                "hand_point": [
+                  160,
+                  220
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-007",
+                "meta_category": "drink",
+                "track_id": 201,
+                "bbox": [
+                  128.0,
+                  92.0,
+                  172.0,
+                  148.0
+                ],
+                "in_shelf_zone": true
+              }
+            ]
+          },
+          {
+            "frame_idx": 2,
+            "raw_action": "take",
+            "confidence": 0.81,
+            "customers": [
+              {
+                "customer_id": "CUST-001",
+                "track_id": 101,
+                "bbox": [
+                  113.0,
+                  200.0,
+                  203.0,
+                  340.0
+                ],
+                "hand_point": [
+                  154,
+                  145
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-007",
+                "meta_category": "drink",
+                "track_id": 201,
+                "bbox": [
+                  130.0,
+                  104.0,
+                  174.0,
+                  160.0
+                ],
+                "in_shelf_zone": true
+              }
+            ]
+          },
+          {
+            "frame_idx": 3,
+            "raw_action": "take",
+            "confidence": 0.86,
+            "customers": [
+              {
+                "customer_id": "CUST-001",
+                "track_id": 101,
+                "bbox": [
+                  111.0,
+                  195.0,
+                  201.0,
+                  335.0
+                ],
+                "hand_point": [
+                  156,
+                  175
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-007",
+                "meta_category": "drink",
+                "track_id": 201,
+                "bbox": [
+                  133.0,
+                  140.0,
+                  177.0,
+                  196.0
+                ],
+                "in_shelf_zone": true
+              }
+            ]
+          },
+          {
+            "frame_idx": 4,
+            "raw_action": "take",
+            "confidence": 0.91,
+            "customers": [
+              {
+                "customer_id": "CUST-001",
+                "track_id": 101,
+                "bbox": [
+                  113.0,
+                  205.0,
+                  203.0,
+                  345.0
+                ],
+                "hand_point": [
+                  160,
+                  225
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-007",
+                "meta_category": "drink",
+                "track_id": 201,
+                "bbox": [
+                  137.0,
+                  194.0,
+                  181.0,
+                  250.0
+                ],
+                "in_shelf_zone": false
+              }
+            ]
+          },
+          {
+            "frame_idx": 5,
+            "raw_action": "take",
+            "confidence": 0.89,
+            "customers": [
+              {
+                "customer_id": "CUST-001",
+                "track_id": 101,
+                "bbox": [
+                  117.0,
+                  215.0,
+                  207.0,
+                  355.0
+                ],
+                "hand_point": [
+                  165,
+                  250
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-007",
+                "meta_category": "drink",
+                "track_id": 201,
+                "bbox": [
+                  142.0,
+                  220.0,
+                  186.0,
+                  276.0
+                ],
+                "in_shelf_zone": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "scenario_id": 2,
+        "code": "scenario_2_multi_take",
+        "title": "Skenario 2: Single Customer \u2014 Ambil Beberapa Produk (Multi-Item)",
+        "description": "Pelanggan CUST-002 mengambil 4 unit dari 3 kategori RPC berbeda: 2x Indomie Mi Goreng (SKU-005), 1x Teh Botol (SKU-007), dan 1x SilverQueen Cokelat (SKU-011).",
+        "expected_behavior": "Seluruh 4 unit tercatat akurat tanpa duplikasi antar frame -> 3 SKU (4 unit) dengan total Rp 32.000.",
+        "shelf_roi": [
+          40.0,
+          40.0,
+          600.0,
+          200.0
+        ],
+        "sessions": [
+          {
+            "customer_id": "CUST-002",
+            "customer_name": "Siti Rahmawati",
+            "track_id": 102,
+            "session_id": "SES-20261225204309-E92D",
+            "cart": {
+              "SKU-005": 2,
+              "SKU-007": 1,
+              "SKU-011": 1
+            },
+            "total_amount_idr": 32000,
+            "total_items": 4
+          }
+        ],
+        "ground_truth_events": [
+          {
+            "customer_id": "CUST-002",
+            "sku_id": "SKU-005",
+            "action": "take"
+          },
+          {
+            "customer_id": "CUST-002",
+            "sku_id": "SKU-005",
+            "action": "take"
+          },
+          {
+            "customer_id": "CUST-002",
+            "sku_id": "SKU-007",
+            "action": "take"
+          },
+          {
+            "customer_id": "CUST-002",
+            "sku_id": "SKU-011",
+            "action": "take"
+          }
+        ],
+        "decisions": [
+          {
+            "frame_idx": 1,
+            "session_id": "SES-20261225204309-E92D",
+            "customer_id": "CUST-002",
+            "customer_track_id": 102,
+            "product_track_id": 202,
+            "sku_id": "SKU-005",
+            "raw_action": "take",
+            "confidence": 0.8,
+            "confirmed_action": "pending_temporal",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "Menunggu stabilitas temporal 'TAKE' (1/3 frame).",
+            "association": {
+              "associated": true,
+              "customer_track_id": 102,
+              "customer_id": "CUST-002",
+              "session_id": "SES-20261225204309-E92D",
+              "product_track_id": 202,
+              "sku_id": "SKU-005",
+              "meta_category": "instant_noodles",
+              "distance_px": 13.0,
+              "iou": 0.0,
+              "score": 1.16875,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-002 (jarak=13.0px, IoU=0.00)."
+            }
+          },
+          {
+            "frame_idx": 2,
+            "session_id": "SES-20261225204309-E92D",
+            "customer_id": "CUST-002",
+            "customer_track_id": 102,
+            "product_track_id": 202,
+            "sku_id": "SKU-005",
+            "raw_action": "take",
+            "confidence": 0.86,
+            "confirmed_action": "pending_temporal",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "Menunggu stabilitas temporal 'TAKE' (2/3 frame).",
+            "association": {
+              "associated": true,
+              "customer_track_id": 102,
+              "customer_id": "CUST-002",
+              "session_id": "SES-20261225204309-E92D",
+              "product_track_id": 202,
+              "sku_id": "SKU-005",
+              "meta_category": "instant_noodles",
+              "distance_px": 6.0,
+              "iou": 0.0,
+              "score": 1.2125,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-002 (jarak=6.0px, IoU=0.00)."
+            }
+          },
+          {
+            "frame_idx": 3,
+            "session_id": "SES-20261225204309-E92D",
+            "customer_id": "CUST-002",
+            "customer_track_id": 102,
+            "product_track_id": 202,
+            "sku_id": "SKU-005",
+            "raw_action": "take",
+            "confidence": 0.86,
+            "confirmed_action": "confirmed_take",
+            "cart_modified": true,
+            "cart_delta": 1,
+            "reason": "TAKE terkonfirmasi (3 frame, conf=0.86; produk keluar dari zona rak (in_shelf_zone=False)) -> +1 SKU-005 ke keranjang virtual.",
+            "association": {
+              "associated": true,
+              "customer_track_id": 102,
+              "customer_id": "CUST-002",
+              "session_id": "SES-20261225204309-E92D",
+              "product_track_id": 202,
+              "sku_id": "SKU-005",
+              "meta_category": "instant_noodles",
+              "distance_px": 4.0,
+              "iou": 0.10310486233157587,
+              "score": 1.2920181605155243,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-002 (jarak=4.0px, IoU=0.10)."
+            }
+          },
+          {
+            "frame_idx": 4,
+            "session_id": "SES-20261225204309-E92D",
+            "customer_id": "CUST-002",
+            "customer_track_id": 102,
+            "product_track_id": 202,
+            "sku_id": "SKU-005",
+            "raw_action": "take",
+            "confidence": 0.89,
+            "confirmed_action": "rejected_cooldown",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "Dalam masa cooldown (1/10 frame) untuk mencegah pencatatan ganda.",
+            "association": {
+              "associated": true,
+              "customer_track_id": 102,
+              "customer_id": "CUST-002",
+              "session_id": "SES-20261225204309-E92D",
+              "product_track_id": 202,
+              "sku_id": "SKU-005",
+              "meta_category": "instant_noodles",
+              "distance_px": 4.0,
+              "iou": 0.19555555555555557,
+              "score": 1.352111111111111,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-002 (jarak=4.0px, IoU=0.20)."
+            }
+          },
+          {
+            "frame_idx": 18,
+            "session_id": "SES-20261225204309-E92D",
+            "customer_id": "CUST-002",
+            "customer_track_id": 102,
+            "product_track_id": 203,
+            "sku_id": "SKU-005",
+            "raw_action": "take",
+            "confidence": 0.8,
+            "confirmed_action": "pending_temporal",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "Menunggu stabilitas temporal 'TAKE' (1/3 frame).",
+            "association": {
+              "associated": true,
+              "customer_track_id": 102,
+              "customer_id": "CUST-002",
+              "session_id": "SES-20261225204309-E92D",
+              "product_track_id": 203,
+              "sku_id": "SKU-005",
+              "meta_category": "instant_noodles",
+              "distance_px": 13.0,
+              "iou": 0.0,
+              "score": 1.16875,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-002 (jarak=13.0px, IoU=0.00)."
+            }
+          },
+          {
+            "frame_idx": 19,
+            "session_id": "SES-20261225204309-E92D",
+            "customer_id": "CUST-002",
+            "customer_track_id": 102,
+            "product_track_id": 203,
+            "sku_id": "SKU-005",
+            "raw_action": "take",
+            "confidence": 0.86,
+            "confirmed_action": "pending_temporal",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "Menunggu stabilitas temporal 'TAKE' (2/3 frame).",
+            "association": {
+              "associated": true,
+              "customer_track_id": 102,
+              "customer_id": "CUST-002",
+              "session_id": "SES-20261225204309-E92D",
+              "product_track_id": 203,
+              "sku_id": "SKU-005",
+              "meta_category": "instant_noodles",
+              "distance_px": 6.0,
+              "iou": 0.0,
+              "score": 1.2125,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-002 (jarak=6.0px, IoU=0.00)."
+            }
+          },
+          {
+            "frame_idx": 20,
+            "session_id": "SES-20261225204309-E92D",
+            "customer_id": "CUST-002",
+            "customer_track_id": 102,
+            "product_track_id": 203,
+            "sku_id": "SKU-005",
+            "raw_action": "take",
+            "confidence": 0.86,
+            "confirmed_action": "confirmed_take",
+            "cart_modified": true,
+            "cart_delta": 1,
+            "reason": "TAKE terkonfirmasi (3 frame, conf=0.86; produk keluar dari zona rak (in_shelf_zone=False)) -> +1 SKU-005 ke keranjang virtual.",
+            "association": {
+              "associated": true,
+              "customer_track_id": 102,
+              "customer_id": "CUST-002",
+              "session_id": "SES-20261225204309-E92D",
+              "product_track_id": 203,
+              "sku_id": "SKU-005",
+              "meta_category": "instant_noodles",
+              "distance_px": 4.0,
+              "iou": 0.10310486233157587,
+              "score": 1.2920181605155243,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-002 (jarak=4.0px, IoU=0.10)."
+            }
+          },
+          {
+            "frame_idx": 21,
+            "session_id": "SES-20261225204309-E92D",
+            "customer_id": "CUST-002",
+            "customer_track_id": 102,
+            "product_track_id": 203,
+            "sku_id": "SKU-005",
+            "raw_action": "take",
+            "confidence": 0.89,
+            "confirmed_action": "rejected_cooldown",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "Dalam masa cooldown (1/10 frame) untuk mencegah pencatatan ganda.",
+            "association": {
+              "associated": true,
+              "customer_track_id": 102,
+              "customer_id": "CUST-002",
+              "session_id": "SES-20261225204309-E92D",
+              "product_track_id": 203,
+              "sku_id": "SKU-005",
+              "meta_category": "instant_noodles",
+              "distance_px": 4.0,
+              "iou": 0.19555555555555557,
+              "score": 1.352111111111111,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-002 (jarak=4.0px, IoU=0.20)."
+            }
+          },
+          {
+            "frame_idx": 34,
+            "session_id": "SES-20261225204309-E92D",
+            "customer_id": "CUST-002",
+            "customer_track_id": 102,
+            "product_track_id": 204,
+            "sku_id": "SKU-007",
+            "raw_action": "take",
+            "confidence": 0.8,
+            "confirmed_action": "pending_temporal",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "Menunggu stabilitas temporal 'TAKE' (1/3 frame).",
+            "association": {
+              "associated": true,
+              "customer_track_id": 102,
+              "customer_id": "CUST-002",
+              "session_id": "SES-20261225204309-E92D",
+              "product_track_id": 204,
+              "sku_id": "SKU-007",
+              "meta_category": "drink",
+              "distance_px": 13.0,
+              "iou": 0.0,
+              "score": 1.16875,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-002 (jarak=13.0px, IoU=0.00)."
+            }
+          },
+          {
+            "frame_idx": 35,
+            "session_id": "SES-20261225204309-E92D",
+            "customer_id": "CUST-002",
+            "customer_track_id": 102,
+            "product_track_id": 204,
+            "sku_id": "SKU-007",
+            "raw_action": "take",
+            "confidence": 0.86,
+            "confirmed_action": "pending_temporal",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "Menunggu stabilitas temporal 'TAKE' (2/3 frame).",
+            "association": {
+              "associated": true,
+              "customer_track_id": 102,
+              "customer_id": "CUST-002",
+              "session_id": "SES-20261225204309-E92D",
+              "product_track_id": 204,
+              "sku_id": "SKU-007",
+              "meta_category": "drink",
+              "distance_px": 6.0,
+              "iou": 0.0,
+              "score": 1.2125,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-002 (jarak=6.0px, IoU=0.00)."
+            }
+          },
+          {
+            "frame_idx": 36,
+            "session_id": "SES-20261225204309-E92D",
+            "customer_id": "CUST-002",
+            "customer_track_id": 102,
+            "product_track_id": 204,
+            "sku_id": "SKU-007",
+            "raw_action": "take",
+            "confidence": 0.86,
+            "confirmed_action": "confirmed_take",
+            "cart_modified": true,
+            "cart_delta": 1,
+            "reason": "TAKE terkonfirmasi (3 frame, conf=0.86; produk keluar dari zona rak (in_shelf_zone=False)) -> +1 SKU-007 ke keranjang virtual.",
+            "association": {
+              "associated": true,
+              "customer_track_id": 102,
+              "customer_id": "CUST-002",
+              "session_id": "SES-20261225204309-E92D",
+              "product_track_id": 204,
+              "sku_id": "SKU-007",
+              "meta_category": "drink",
+              "distance_px": 4.0,
+              "iou": 0.10310486233157587,
+              "score": 1.2920181605155243,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-002 (jarak=4.0px, IoU=0.10)."
+            }
+          },
+          {
+            "frame_idx": 37,
+            "session_id": "SES-20261225204309-E92D",
+            "customer_id": "CUST-002",
+            "customer_track_id": 102,
+            "product_track_id": 204,
+            "sku_id": "SKU-007",
+            "raw_action": "take",
+            "confidence": 0.89,
+            "confirmed_action": "rejected_cooldown",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "Dalam masa cooldown (1/10 frame) untuk mencegah pencatatan ganda.",
+            "association": {
+              "associated": true,
+              "customer_track_id": 102,
+              "customer_id": "CUST-002",
+              "session_id": "SES-20261225204309-E92D",
+              "product_track_id": 204,
+              "sku_id": "SKU-007",
+              "meta_category": "drink",
+              "distance_px": 4.0,
+              "iou": 0.19555555555555557,
+              "score": 1.352111111111111,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-002 (jarak=4.0px, IoU=0.20)."
+            }
+          },
+          {
+            "frame_idx": 50,
+            "session_id": "SES-20261225204309-E92D",
+            "customer_id": "CUST-002",
+            "customer_track_id": 102,
+            "product_track_id": 205,
+            "sku_id": "SKU-011",
+            "raw_action": "take",
+            "confidence": 0.8,
+            "confirmed_action": "pending_temporal",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "Menunggu stabilitas temporal 'TAKE' (1/3 frame).",
+            "association": {
+              "associated": true,
+              "customer_track_id": 102,
+              "customer_id": "CUST-002",
+              "session_id": "SES-20261225204309-E92D",
+              "product_track_id": 205,
+              "sku_id": "SKU-011",
+              "meta_category": "chocolate",
+              "distance_px": 13.0,
+              "iou": 0.0,
+              "score": 1.16875,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-002 (jarak=13.0px, IoU=0.00)."
+            }
+          },
+          {
+            "frame_idx": 51,
+            "session_id": "SES-20261225204309-E92D",
+            "customer_id": "CUST-002",
+            "customer_track_id": 102,
+            "product_track_id": 205,
+            "sku_id": "SKU-011",
+            "raw_action": "take",
+            "confidence": 0.86,
+            "confirmed_action": "pending_temporal",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "Menunggu stabilitas temporal 'TAKE' (2/3 frame).",
+            "association": {
+              "associated": true,
+              "customer_track_id": 102,
+              "customer_id": "CUST-002",
+              "session_id": "SES-20261225204309-E92D",
+              "product_track_id": 205,
+              "sku_id": "SKU-011",
+              "meta_category": "chocolate",
+              "distance_px": 6.0,
+              "iou": 0.0,
+              "score": 1.2125,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-002 (jarak=6.0px, IoU=0.00)."
+            }
+          },
+          {
+            "frame_idx": 52,
+            "session_id": "SES-20261225204309-E92D",
+            "customer_id": "CUST-002",
+            "customer_track_id": 102,
+            "product_track_id": 205,
+            "sku_id": "SKU-011",
+            "raw_action": "take",
+            "confidence": 0.86,
+            "confirmed_action": "confirmed_take",
+            "cart_modified": true,
+            "cart_delta": 1,
+            "reason": "TAKE terkonfirmasi (3 frame, conf=0.86; produk keluar dari zona rak (in_shelf_zone=False)) -> +1 SKU-011 ke keranjang virtual.",
+            "association": {
+              "associated": true,
+              "customer_track_id": 102,
+              "customer_id": "CUST-002",
+              "session_id": "SES-20261225204309-E92D",
+              "product_track_id": 205,
+              "sku_id": "SKU-011",
+              "meta_category": "chocolate",
+              "distance_px": 4.0,
+              "iou": 0.10310486233157587,
+              "score": 1.2920181605155243,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-002 (jarak=4.0px, IoU=0.10)."
+            }
+          },
+          {
+            "frame_idx": 53,
+            "session_id": "SES-20261225204309-E92D",
+            "customer_id": "CUST-002",
+            "customer_track_id": 102,
+            "product_track_id": 205,
+            "sku_id": "SKU-011",
+            "raw_action": "take",
+            "confidence": 0.89,
+            "confirmed_action": "rejected_cooldown",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "Dalam masa cooldown (1/10 frame) untuk mencegah pencatatan ganda.",
+            "association": {
+              "associated": true,
+              "customer_track_id": 102,
+              "customer_id": "CUST-002",
+              "session_id": "SES-20261225204309-E92D",
+              "product_track_id": 205,
+              "sku_id": "SKU-011",
+              "meta_category": "chocolate",
+              "distance_px": 4.0,
+              "iou": 0.19555555555555557,
+              "score": 1.352111111111111,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-002 (jarak=4.0px, IoU=0.20)."
+            }
+          }
+        ],
+        "receipts": [
+          {
+            "receipt_id": "RCPT-SES-20261225204309-E92D",
+            "store_name": "Cashierless Supermarket (Simulasi Amazon Go)",
+            "session_id": "SES-20261225204309-E92D",
+            "customer_id": "CUST-002",
+            "customer_name": "Siti Rahmawati",
+            "status": "completed",
+            "already_completed": false,
+            "started_at": "2026-12-25T20:43:09+00:00",
+            "ended_at": "2026-12-25T20:43:09+00:00",
+            "duration_seconds": 0,
+            "items": [
+              {
+                "sku_id": "SKU-005",
+                "name": "Indomie Mi Goreng Spesial 85g",
+                "meta_category": "instant_noodles",
+                "quantity": 2,
+                "unit_price_idr": 3500,
+                "unit_price_formatted": "Rp 3.500",
+                "subtotal_idr": 7000,
+                "subtotal_formatted": "Rp 7.000"
+              },
+              {
+                "sku_id": "SKU-007",
+                "name": "Teh Botol Melati Dingin 450ml",
+                "meta_category": "drink",
+                "quantity": 1,
+                "unit_price_idr": 6500,
+                "unit_price_formatted": "Rp 6.500",
+                "subtotal_idr": 6500,
+                "subtotal_formatted": "Rp 6.500"
+              },
+              {
+                "sku_id": "SKU-011",
+                "name": "SilverQueen Cokelat Kacang Mete 58g",
+                "meta_category": "chocolate",
+                "quantity": 1,
+                "unit_price_idr": 18500,
+                "unit_price_formatted": "Rp 18.500",
+                "subtotal_idr": 18500,
+                "subtotal_formatted": "Rp 18.500"
+              }
+            ],
+            "total_unique_skus": 3,
+            "total_items": 4,
+            "total_amount_idr": 32000,
+            "total_amount_formatted": "Rp 32.000",
+            "currency": "IDR",
+            "payment_method": "Auto-Debit Akun Pelanggan (Just Walk Out)",
+            "event_summary": {
+              "pending_temporal": 8,
+              "confirmed_take": 4,
+              "rejected_cooldown": 4
+            }
+          }
+        ],
+        "metrics": {
+          "item_accuracy": 1.0,
+          "exact_cart_match": true,
+          "false_additions": 0,
+          "false_removals": 0,
+          "missed_additions": 0,
+          "missed_removals": 0,
+          "association_success_rate": 1.0,
+          "expected_cart": {
+            "CUST-002": {
+              "SKU-005": 2,
+              "SKU-007": 1,
+              "SKU-011": 1
+            }
+          },
+          "predicted_cart": {
+            "CUST-002": {
+              "SKU-005": 2,
+              "SKU-007": 1,
+              "SKU-011": 1
+            }
+          },
+          "total_gt_events": 4,
+          "total_confirmed_takes": 4,
+          "total_confirmed_puts": 0,
+          "total_ignored_touches": 0,
+          "total_rejected_events": 4
+        },
+        "frames": [
+          {
+            "frame_idx": 1,
+            "raw_action": "take",
+            "confidence": 0.8,
+            "customers": [
+              {
+                "customer_id": "CUST-002",
+                "track_id": 102,
+                "bbox": [
+                  95.0,
+                  220.0,
+                  185.0,
+                  360.0
+                ],
+                "hand_point": [
+                  140.0,
+                  138.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-005",
+                "meta_category": "instant_noodles",
+                "track_id": 202,
+                "bbox": [
+                  118.0,
+                  97.0,
+                  162.0,
+                  153.0
+                ],
+                "in_shelf_zone": true
+              }
+            ]
+          },
+          {
+            "frame_idx": 2,
+            "raw_action": "take",
+            "confidence": 0.86,
+            "customers": [
+              {
+                "customer_id": "CUST-002",
+                "track_id": 102,
+                "bbox": [
+                  95.0,
+                  220.0,
+                  185.0,
+                  360.0
+                ],
+                "hand_point": [
+                  140.0,
+                  168.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-005",
+                "meta_category": "instant_noodles",
+                "track_id": 202,
+                "bbox": [
+                  118.0,
+                  134.0,
+                  162.0,
+                  190.0
+                ],
+                "in_shelf_zone": true
+              }
+            ]
+          },
+          {
+            "frame_idx": 3,
+            "raw_action": "take",
+            "confidence": 0.92,
+            "customers": [
+              {
+                "customer_id": "CUST-002",
+                "track_id": 102,
+                "bbox": [
+                  95.0,
+                  220.0,
+                  185.0,
+                  360.0
+                ],
+                "hand_point": [
+                  140.0,
+                  228.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-005",
+                "meta_category": "instant_noodles",
+                "track_id": 202,
+                "bbox": [
+                  118.0,
+                  196.0,
+                  162.0,
+                  252.0
+                ],
+                "in_shelf_zone": false
+              }
+            ]
+          },
+          {
+            "frame_idx": 4,
+            "raw_action": "take",
+            "confidence": 0.89,
+            "customers": [
+              {
+                "customer_id": "CUST-002",
+                "track_id": 102,
+                "bbox": [
+                  95.0,
+                  220.0,
+                  185.0,
+                  360.0
+                ],
+                "hand_point": [
+                  140.0,
+                  256.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-005",
+                "meta_category": "instant_noodles",
+                "track_id": 202,
+                "bbox": [
+                  118.0,
+                  224.0,
+                  162.0,
+                  280.0
+                ],
+                "in_shelf_zone": false
+              }
+            ]
+          },
+          {
+            "frame_idx": 18,
+            "raw_action": "take",
+            "confidence": 0.8,
+            "customers": [
+              {
+                "customer_id": "CUST-002",
+                "track_id": 102,
+                "bbox": [
+                  120.0,
+                  220.0,
+                  210.0,
+                  360.0
+                ],
+                "hand_point": [
+                  165.0,
+                  138.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-005",
+                "meta_category": "instant_noodles",
+                "track_id": 203,
+                "bbox": [
+                  143.0,
+                  97.0,
+                  187.0,
+                  153.0
+                ],
+                "in_shelf_zone": true
+              }
+            ]
+          },
+          {
+            "frame_idx": 19,
+            "raw_action": "take",
+            "confidence": 0.86,
+            "customers": [
+              {
+                "customer_id": "CUST-002",
+                "track_id": 102,
+                "bbox": [
+                  120.0,
+                  220.0,
+                  210.0,
+                  360.0
+                ],
+                "hand_point": [
+                  165.0,
+                  168.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-005",
+                "meta_category": "instant_noodles",
+                "track_id": 203,
+                "bbox": [
+                  143.0,
+                  134.0,
+                  187.0,
+                  190.0
+                ],
+                "in_shelf_zone": true
+              }
+            ]
+          },
+          {
+            "frame_idx": 20,
+            "raw_action": "take",
+            "confidence": 0.92,
+            "customers": [
+              {
+                "customer_id": "CUST-002",
+                "track_id": 102,
+                "bbox": [
+                  120.0,
+                  220.0,
+                  210.0,
+                  360.0
+                ],
+                "hand_point": [
+                  165.0,
+                  228.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-005",
+                "meta_category": "instant_noodles",
+                "track_id": 203,
+                "bbox": [
+                  143.0,
+                  196.0,
+                  187.0,
+                  252.0
+                ],
+                "in_shelf_zone": false
+              }
+            ]
+          },
+          {
+            "frame_idx": 21,
+            "raw_action": "take",
+            "confidence": 0.89,
+            "customers": [
+              {
+                "customer_id": "CUST-002",
+                "track_id": 102,
+                "bbox": [
+                  120.0,
+                  220.0,
+                  210.0,
+                  360.0
+                ],
+                "hand_point": [
+                  165.0,
+                  256.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-005",
+                "meta_category": "instant_noodles",
+                "track_id": 203,
+                "bbox": [
+                  143.0,
+                  224.0,
+                  187.0,
+                  280.0
+                ],
+                "in_shelf_zone": false
+              }
+            ]
+          },
+          {
+            "frame_idx": 34,
+            "raw_action": "take",
+            "confidence": 0.8,
+            "customers": [
+              {
+                "customer_id": "CUST-002",
+                "track_id": 102,
+                "bbox": [
+                  265.0,
+                  220.0,
+                  355.0,
+                  360.0
+                ],
+                "hand_point": [
+                  310.0,
+                  138.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-007",
+                "meta_category": "drink",
+                "track_id": 204,
+                "bbox": [
+                  288.0,
+                  97.0,
+                  332.0,
+                  153.0
+                ],
+                "in_shelf_zone": true
+              }
+            ]
+          },
+          {
+            "frame_idx": 35,
+            "raw_action": "take",
+            "confidence": 0.86,
+            "customers": [
+              {
+                "customer_id": "CUST-002",
+                "track_id": 102,
+                "bbox": [
+                  265.0,
+                  220.0,
+                  355.0,
+                  360.0
+                ],
+                "hand_point": [
+                  310.0,
+                  168.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-007",
+                "meta_category": "drink",
+                "track_id": 204,
+                "bbox": [
+                  288.0,
+                  134.0,
+                  332.0,
+                  190.0
+                ],
+                "in_shelf_zone": true
+              }
+            ]
+          },
+          {
+            "frame_idx": 36,
+            "raw_action": "take",
+            "confidence": 0.92,
+            "customers": [
+              {
+                "customer_id": "CUST-002",
+                "track_id": 102,
+                "bbox": [
+                  265.0,
+                  220.0,
+                  355.0,
+                  360.0
+                ],
+                "hand_point": [
+                  310.0,
+                  228.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-007",
+                "meta_category": "drink",
+                "track_id": 204,
+                "bbox": [
+                  288.0,
+                  196.0,
+                  332.0,
+                  252.0
+                ],
+                "in_shelf_zone": false
+              }
+            ]
+          },
+          {
+            "frame_idx": 37,
+            "raw_action": "take",
+            "confidence": 0.89,
+            "customers": [
+              {
+                "customer_id": "CUST-002",
+                "track_id": 102,
+                "bbox": [
+                  265.0,
+                  220.0,
+                  355.0,
+                  360.0
+                ],
+                "hand_point": [
+                  310.0,
+                  256.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-007",
+                "meta_category": "drink",
+                "track_id": 204,
+                "bbox": [
+                  288.0,
+                  224.0,
+                  332.0,
+                  280.0
+                ],
+                "in_shelf_zone": false
+              }
+            ]
+          },
+          {
+            "frame_idx": 50,
+            "raw_action": "take",
+            "confidence": 0.8,
+            "customers": [
+              {
+                "customer_id": "CUST-002",
+                "track_id": 102,
+                "bbox": [
+                  425.0,
+                  220.0,
+                  515.0,
+                  360.0
+                ],
+                "hand_point": [
+                  470.0,
+                  138.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-011",
+                "meta_category": "chocolate",
+                "track_id": 205,
+                "bbox": [
+                  448.0,
+                  97.0,
+                  492.0,
+                  153.0
+                ],
+                "in_shelf_zone": true
+              }
+            ]
+          },
+          {
+            "frame_idx": 51,
+            "raw_action": "take",
+            "confidence": 0.86,
+            "customers": [
+              {
+                "customer_id": "CUST-002",
+                "track_id": 102,
+                "bbox": [
+                  425.0,
+                  220.0,
+                  515.0,
+                  360.0
+                ],
+                "hand_point": [
+                  470.0,
+                  168.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-011",
+                "meta_category": "chocolate",
+                "track_id": 205,
+                "bbox": [
+                  448.0,
+                  134.0,
+                  492.0,
+                  190.0
+                ],
+                "in_shelf_zone": true
+              }
+            ]
+          },
+          {
+            "frame_idx": 52,
+            "raw_action": "take",
+            "confidence": 0.92,
+            "customers": [
+              {
+                "customer_id": "CUST-002",
+                "track_id": 102,
+                "bbox": [
+                  425.0,
+                  220.0,
+                  515.0,
+                  360.0
+                ],
+                "hand_point": [
+                  470.0,
+                  228.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-011",
+                "meta_category": "chocolate",
+                "track_id": 205,
+                "bbox": [
+                  448.0,
+                  196.0,
+                  492.0,
+                  252.0
+                ],
+                "in_shelf_zone": false
+              }
+            ]
+          },
+          {
+            "frame_idx": 53,
+            "raw_action": "take",
+            "confidence": 0.89,
+            "customers": [
+              {
+                "customer_id": "CUST-002",
+                "track_id": 102,
+                "bbox": [
+                  425.0,
+                  220.0,
+                  515.0,
+                  360.0
+                ],
+                "hand_point": [
+                  470.0,
+                  256.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-011",
+                "meta_category": "chocolate",
+                "track_id": 205,
+                "bbox": [
+                  448.0,
+                  224.0,
+                  492.0,
+                  280.0
+                ],
+                "in_shelf_zone": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "scenario_id": 3,
+        "code": "scenario_3_touch_only",
+        "title": "Skenario 3: Single Customer \u2014 Sentuh Saja Tanpa Membeli (Touch Only)",
+        "description": "Pelanggan CUST-003 hanya menyentuh/memeriksa Chitato (SKU-001) dan Permen Buah (SKU-013), disertai noise prediksi TAKE saat produk tetap diam di rak.",
+        "expected_behavior": "Semua TOUCH ditolak (ignored_touch) dan TAKE tanpa perpindahan rak ditolak -> keranjang tetap kosong (Rp 0), false_additions = 0.",
+        "shelf_roi": [
+          40.0,
+          40.0,
+          600.0,
+          200.0
+        ],
+        "sessions": [
+          {
+            "customer_id": "CUST-003",
+            "customer_name": "Andi Pratama",
+            "track_id": 103,
+            "session_id": "SES-20261225204309-620A",
+            "cart": {},
+            "total_amount_idr": 0,
+            "total_items": 0
+          }
+        ],
+        "ground_truth_events": [
+          {
+            "customer_id": "CUST-003",
+            "sku_id": "SKU-001",
+            "action": "touch"
+          },
+          {
+            "customer_id": "CUST-003",
+            "sku_id": "SKU-013",
+            "action": "touch"
+          }
+        ],
+        "decisions": [
+          {
+            "frame_idx": 1,
+            "session_id": "SES-20261225204309-620A",
+            "customer_id": "CUST-003",
+            "customer_track_id": 103,
+            "product_track_id": 206,
+            "sku_id": "SKU-001",
+            "raw_action": "touch",
+            "confidence": 0.86,
+            "confirmed_action": "ignored_touch",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "Interaksi TOUCH diabaikan: pelanggan hanya menyentuh/memeriksa produk tanpa mengambil; keranjang virtual tidak berubah.",
+            "association": {
+              "associated": true,
+              "customer_track_id": 103,
+              "customer_id": "CUST-003",
+              "session_id": "SES-20261225204309-620A",
+              "product_track_id": 206,
+              "sku_id": "SKU-001",
+              "meta_category": "puffed_food",
+              "distance_px": 10.44030650891055,
+              "iou": 0.0,
+              "score": 1.184748084319309,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-003 (jarak=10.4px, IoU=0.00)."
+            }
+          },
+          {
+            "frame_idx": 2,
+            "session_id": "SES-20261225204309-620A",
+            "customer_id": "CUST-003",
+            "customer_track_id": 103,
+            "product_track_id": 206,
+            "sku_id": "SKU-001",
+            "raw_action": "touch",
+            "confidence": 0.9,
+            "confirmed_action": "ignored_touch",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "Interaksi TOUCH diabaikan: pelanggan hanya menyentuh/memeriksa produk tanpa mengambil; keranjang virtual tidak berubah.",
+            "association": {
+              "associated": true,
+              "customer_track_id": 103,
+              "customer_id": "CUST-003",
+              "session_id": "SES-20261225204309-620A",
+              "product_track_id": 206,
+              "sku_id": "SKU-001",
+              "meta_category": "puffed_food",
+              "distance_px": 10.44030650891055,
+              "iou": 0.0,
+              "score": 1.184748084319309,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-003 (jarak=10.4px, IoU=0.00)."
+            }
+          },
+          {
+            "frame_idx": 3,
+            "session_id": "SES-20261225204309-620A",
+            "customer_id": "CUST-003",
+            "customer_track_id": 103,
+            "product_track_id": 206,
+            "sku_id": "SKU-001",
+            "raw_action": "touch",
+            "confidence": 0.88,
+            "confirmed_action": "ignored_touch",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "Interaksi TOUCH diabaikan: pelanggan hanya menyentuh/memeriksa produk tanpa mengambil; keranjang virtual tidak berubah.",
+            "association": {
+              "associated": true,
+              "customer_track_id": 103,
+              "customer_id": "CUST-003",
+              "session_id": "SES-20261225204309-620A",
+              "product_track_id": 206,
+              "sku_id": "SKU-001",
+              "meta_category": "puffed_food",
+              "distance_px": 10.44030650891055,
+              "iou": 0.0,
+              "score": 1.184748084319309,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-003 (jarak=10.4px, IoU=0.00)."
+            }
+          },
+          {
+            "frame_idx": 4,
+            "session_id": "SES-20261225204309-620A",
+            "customer_id": "CUST-003",
+            "customer_track_id": 103,
+            "product_track_id": 206,
+            "sku_id": "SKU-001",
+            "raw_action": "touch",
+            "confidence": 0.84,
+            "confirmed_action": "ignored_touch",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "Interaksi TOUCH diabaikan: pelanggan hanya menyentuh/memeriksa produk tanpa mengambil; keranjang virtual tidak berubah.",
+            "association": {
+              "associated": true,
+              "customer_track_id": 103,
+              "customer_id": "CUST-003",
+              "session_id": "SES-20261225204309-620A",
+              "product_track_id": 206,
+              "sku_id": "SKU-001",
+              "meta_category": "puffed_food",
+              "distance_px": 10.44030650891055,
+              "iou": 0.0,
+              "score": 1.184748084319309,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-003 (jarak=10.4px, IoU=0.00)."
+            }
+          },
+          {
+            "frame_idx": 10,
+            "session_id": "SES-20261225204309-620A",
+            "customer_id": "CUST-003",
+            "customer_track_id": 103,
+            "product_track_id": 207,
+            "sku_id": "SKU-013",
+            "raw_action": "touch",
+            "confidence": 0.85,
+            "confirmed_action": "ignored_touch",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "Interaksi TOUCH diabaikan: pelanggan hanya menyentuh/memeriksa produk tanpa mengambil; keranjang virtual tidak berubah.",
+            "association": {
+              "associated": true,
+              "customer_track_id": 103,
+              "customer_id": "CUST-003",
+              "session_id": "SES-20261225204309-620A",
+              "product_track_id": 207,
+              "sku_id": "SKU-013",
+              "meta_category": "candy",
+              "distance_px": 15.132745950421556,
+              "iou": 0.0,
+              "score": 1.1554203378098653,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-003 (jarak=15.1px, IoU=0.00)."
+            }
+          },
+          {
+            "frame_idx": 11,
+            "session_id": "SES-20261225204309-620A",
+            "customer_id": "CUST-003",
+            "customer_track_id": 103,
+            "product_track_id": 207,
+            "sku_id": "SKU-013",
+            "raw_action": "touch",
+            "confidence": 0.87,
+            "confirmed_action": "ignored_touch",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "Interaksi TOUCH diabaikan: pelanggan hanya menyentuh/memeriksa produk tanpa mengambil; keranjang virtual tidak berubah.",
+            "association": {
+              "associated": true,
+              "customer_track_id": 103,
+              "customer_id": "CUST-003",
+              "session_id": "SES-20261225204309-620A",
+              "product_track_id": 207,
+              "sku_id": "SKU-013",
+              "meta_category": "candy",
+              "distance_px": 14.142135623730951,
+              "iou": 0.0,
+              "score": 1.1616116523516815,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-003 (jarak=14.1px, IoU=0.00)."
+            }
+          },
+          {
+            "frame_idx": 12,
+            "session_id": "SES-20261225204309-620A",
+            "customer_id": "CUST-003",
+            "customer_track_id": 103,
+            "product_track_id": 207,
+            "sku_id": "SKU-013",
+            "raw_action": "touch",
+            "confidence": 0.83,
+            "confirmed_action": "ignored_touch",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "Interaksi TOUCH diabaikan: pelanggan hanya menyentuh/memeriksa produk tanpa mengambil; keranjang virtual tidak berubah.",
+            "association": {
+              "associated": true,
+              "customer_track_id": 103,
+              "customer_id": "CUST-003",
+              "session_id": "SES-20261225204309-620A",
+              "product_track_id": 207,
+              "sku_id": "SKU-013",
+              "meta_category": "candy",
+              "distance_px": 15.132745950421556,
+              "iou": 0.0,
+              "score": 1.1554203378098653,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-003 (jarak=15.1px, IoU=0.00)."
+            }
+          },
+          {
+            "frame_idx": 13,
+            "session_id": "SES-20261225204309-620A",
+            "customer_id": "CUST-003",
+            "customer_track_id": 103,
+            "product_track_id": 207,
+            "sku_id": "SKU-013",
+            "raw_action": "take",
+            "confidence": 0.74,
+            "confirmed_action": "pending_temporal",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "Menunggu stabilitas temporal 'TAKE' (1/3 frame).",
+            "association": {
+              "associated": true,
+              "customer_track_id": 103,
+              "customer_id": "CUST-003",
+              "session_id": "SES-20261225204309-620A",
+              "product_track_id": 207,
+              "sku_id": "SKU-013",
+              "meta_category": "candy",
+              "distance_px": 12.165525060596439,
+              "iou": 0.0,
+              "score": 1.1739654683712724,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-003 (jarak=12.2px, IoU=0.00)."
+            }
+          },
+          {
+            "frame_idx": 14,
+            "session_id": "SES-20261225204309-620A",
+            "customer_id": "CUST-003",
+            "customer_track_id": 103,
+            "product_track_id": 207,
+            "sku_id": "SKU-013",
+            "raw_action": "take",
+            "confidence": 0.72,
+            "confirmed_action": "pending_temporal",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "Menunggu stabilitas temporal 'TAKE' (2/3 frame).",
+            "association": {
+              "associated": true,
+              "customer_track_id": 103,
+              "customer_id": "CUST-003",
+              "session_id": "SES-20261225204309-620A",
+              "product_track_id": 207,
+              "sku_id": "SKU-013",
+              "meta_category": "candy",
+              "distance_px": 11.180339887498949,
+              "iou": 0.0,
+              "score": 1.1801228757031317,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-003 (jarak=11.2px, IoU=0.00)."
+            }
+          },
+          {
+            "frame_idx": 15,
+            "session_id": "SES-20261225204309-620A",
+            "customer_id": "CUST-003",
+            "customer_track_id": 103,
+            "product_track_id": 207,
+            "sku_id": "SKU-013",
+            "raw_action": "take",
+            "confidence": 0.7233,
+            "confirmed_action": "rejected_no_spatial_evidence",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "TAKE ditolak: produk masih di rak dengan perpindahan hanya 4.0 px (< 28.0 px).",
+            "association": {
+              "associated": true,
+              "customer_track_id": 103,
+              "customer_id": "CUST-003",
+              "session_id": "SES-20261225204309-620A",
+              "product_track_id": 207,
+              "sku_id": "SKU-013",
+              "meta_category": "candy",
+              "distance_px": 13.152946437965905,
+              "iou": 0.0,
+              "score": 1.167794084762713,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-003 (jarak=13.2px, IoU=0.00)."
+            }
+          }
+        ],
+        "receipts": [
+          {
+            "receipt_id": "RCPT-SES-20261225204309-620A",
+            "store_name": "Cashierless Supermarket (Simulasi Amazon Go)",
+            "session_id": "SES-20261225204309-620A",
+            "customer_id": "CUST-003",
+            "customer_name": "Andi Pratama",
+            "status": "completed",
+            "already_completed": false,
+            "started_at": "2026-12-25T20:43:09+00:00",
+            "ended_at": "2026-12-25T20:43:09+00:00",
+            "duration_seconds": 0,
+            "items": [],
+            "total_unique_skus": 0,
+            "total_items": 0,
+            "total_amount_idr": 0,
+            "total_amount_formatted": "Rp 0",
+            "currency": "IDR",
+            "payment_method": "Auto-Debit Akun Pelanggan (Just Walk Out)",
+            "event_summary": {
+              "ignored_touch": 7,
+              "pending_temporal": 2,
+              "rejected_no_spatial_evidence": 1
+            }
+          }
+        ],
+        "metrics": {
+          "item_accuracy": 1.0,
+          "exact_cart_match": true,
+          "false_additions": 0,
+          "false_removals": 0,
+          "missed_additions": 0,
+          "missed_removals": 0,
+          "association_success_rate": 1.0,
+          "expected_cart": {},
+          "predicted_cart": {},
+          "total_gt_events": 2,
+          "total_confirmed_takes": 0,
+          "total_confirmed_puts": 0,
+          "total_ignored_touches": 7,
+          "total_rejected_events": 1
+        },
+        "frames": [
+          {
+            "frame_idx": 1,
+            "raw_action": "touch",
+            "confidence": 0.86,
+            "customers": [
+              {
+                "customer_id": "CUST-003",
+                "track_id": 103,
+                "bbox": [
+                  125.0,
+                  210.0,
+                  215.0,
+                  350.0
+                ],
+                "hand_point": [
+                  168.0,
+                  132.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-001",
+                "meta_category": "puffed_food",
+                "track_id": 206,
+                "bbox": [
+                  143.0,
+                  94.0,
+                  187.0,
+                  150.0
+                ],
+                "in_shelf_zone": true
+              }
+            ]
+          },
+          {
+            "frame_idx": 2,
+            "raw_action": "touch",
+            "confidence": 0.9,
+            "customers": [
+              {
+                "customer_id": "CUST-003",
+                "track_id": 103,
+                "bbox": [
+                  125.0,
+                  210.0,
+                  215.0,
+                  350.0
+                ],
+                "hand_point": [
+                  168.0,
+                  132.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-001",
+                "meta_category": "puffed_food",
+                "track_id": 206,
+                "bbox": [
+                  143.0,
+                  94.0,
+                  187.0,
+                  150.0
+                ],
+                "in_shelf_zone": true
+              }
+            ]
+          },
+          {
+            "frame_idx": 3,
+            "raw_action": "touch",
+            "confidence": 0.88,
+            "customers": [
+              {
+                "customer_id": "CUST-003",
+                "track_id": 103,
+                "bbox": [
+                  125.0,
+                  210.0,
+                  215.0,
+                  350.0
+                ],
+                "hand_point": [
+                  168.0,
+                  132.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-001",
+                "meta_category": "puffed_food",
+                "track_id": 206,
+                "bbox": [
+                  143.0,
+                  94.0,
+                  187.0,
+                  150.0
+                ],
+                "in_shelf_zone": true
+              }
+            ]
+          },
+          {
+            "frame_idx": 4,
+            "raw_action": "touch",
+            "confidence": 0.84,
+            "customers": [
+              {
+                "customer_id": "CUST-003",
+                "track_id": 103,
+                "bbox": [
+                  125.0,
+                  210.0,
+                  215.0,
+                  350.0
+                ],
+                "hand_point": [
+                  168.0,
+                  132.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-001",
+                "meta_category": "puffed_food",
+                "track_id": 206,
+                "bbox": [
+                  143.0,
+                  94.0,
+                  187.0,
+                  150.0
+                ],
+                "in_shelf_zone": true
+              }
+            ]
+          },
+          {
+            "frame_idx": 10,
+            "raw_action": "touch",
+            "confidence": 0.85,
+            "customers": [
+              {
+                "customer_id": "CUST-003",
+                "track_id": 103,
+                "bbox": [
+                  345.0,
+                  210.0,
+                  435.0,
+                  350.0
+                ],
+                "hand_point": [
+                  392.0,
+                  135.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-013",
+                "meta_category": "candy",
+                "track_id": 207,
+                "bbox": [
+                  368.0,
+                  92.0,
+                  412.0,
+                  148.0
+                ],
+                "in_shelf_zone": true
+              }
+            ]
+          },
+          {
+            "frame_idx": 11,
+            "raw_action": "touch",
+            "confidence": 0.87,
+            "customers": [
+              {
+                "customer_id": "CUST-003",
+                "track_id": 103,
+                "bbox": [
+                  345.0,
+                  210.0,
+                  435.0,
+                  350.0
+                ],
+                "hand_point": [
+                  392.0,
+                  135.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-013",
+                "meta_category": "candy",
+                "track_id": 207,
+                "bbox": [
+                  368.0,
+                  93.0,
+                  412.0,
+                  149.0
+                ],
+                "in_shelf_zone": true
+              }
+            ]
+          },
+          {
+            "frame_idx": 12,
+            "raw_action": "touch",
+            "confidence": 0.83,
+            "customers": [
+              {
+                "customer_id": "CUST-003",
+                "track_id": 103,
+                "bbox": [
+                  345.0,
+                  210.0,
+                  435.0,
+                  350.0
+                ],
+                "hand_point": [
+                  392.0,
+                  135.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-013",
+                "meta_category": "candy",
+                "track_id": 207,
+                "bbox": [
+                  368.0,
+                  92.0,
+                  412.0,
+                  148.0
+                ],
+                "in_shelf_zone": true
+              }
+            ]
+          },
+          {
+            "frame_idx": 13,
+            "raw_action": "take",
+            "confidence": 0.74,
+            "customers": [
+              {
+                "customer_id": "CUST-003",
+                "track_id": 103,
+                "bbox": [
+                  345.0,
+                  210.0,
+                  435.0,
+                  350.0
+                ],
+                "hand_point": [
+                  392.0,
+                  135.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-013",
+                "meta_category": "candy",
+                "track_id": 207,
+                "bbox": [
+                  368.0,
+                  95.0,
+                  412.0,
+                  151.0
+                ],
+                "in_shelf_zone": true
+              }
+            ]
+          },
+          {
+            "frame_idx": 14,
+            "raw_action": "take",
+            "confidence": 0.72,
+            "customers": [
+              {
+                "customer_id": "CUST-003",
+                "track_id": 103,
+                "bbox": [
+                  345.0,
+                  210.0,
+                  435.0,
+                  350.0
+                ],
+                "hand_point": [
+                  392.0,
+                  135.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-013",
+                "meta_category": "candy",
+                "track_id": 207,
+                "bbox": [
+                  368.0,
+                  96.0,
+                  412.0,
+                  152.0
+                ],
+                "in_shelf_zone": true
+              }
+            ]
+          },
+          {
+            "frame_idx": 15,
+            "raw_action": "take",
+            "confidence": 0.71,
+            "customers": [
+              {
+                "customer_id": "CUST-003",
+                "track_id": 103,
+                "bbox": [
+                  345.0,
+                  210.0,
+                  435.0,
+                  350.0
+                ],
+                "hand_point": [
+                  392.0,
+                  135.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-013",
+                "meta_category": "candy",
+                "track_id": 207,
+                "bbox": [
+                  368.0,
+                  94.0,
+                  412.0,
+                  150.0
+                ],
+                "in_shelf_zone": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "scenario_id": 4,
+        "code": "scenario_4_take_and_put",
+        "title": "Skenario 4: Single Customer \u2014 Ambil Lalu Kembalikan (Take & Put Back)",
+        "description": "Pelanggan CUST-004 mengambil Susu UHT (SKU-009) dan Tisu Wajah (SKU-016), kemudian mengembalikan Tisu Wajah ke rak (PUT), serta memicu sinyal PUT pada Permen Karet (SKU-012) yang tidak pernah diambil.",
+        "expected_behavior": "SKU-016 dihapus dari keranjang via PUT valid, PUT SKU-012 ditolak (rejected_not_in_cart) -> keranjang akhir hanya 1x SKU-009 (Rp 7.500).",
+        "shelf_roi": [
+          40.0,
+          40.0,
+          600.0,
+          200.0
+        ],
+        "sessions": [
+          {
+            "customer_id": "CUST-004",
+            "customer_name": "Dewi Lestari",
+            "track_id": 104,
+            "session_id": "SES-20261225204309-36C5",
+            "cart": {
+              "SKU-009": 1
+            },
+            "total_amount_idr": 7500,
+            "total_items": 1
+          }
+        ],
+        "ground_truth_events": [
+          {
+            "customer_id": "CUST-004",
+            "sku_id": "SKU-009",
+            "action": "take"
+          },
+          {
+            "customer_id": "CUST-004",
+            "sku_id": "SKU-016",
+            "action": "take"
+          },
+          {
+            "customer_id": "CUST-004",
+            "sku_id": "SKU-016",
+            "action": "put"
+          }
+        ],
+        "decisions": [
+          {
+            "frame_idx": 1,
+            "session_id": "SES-20261225204309-36C5",
+            "customer_id": "CUST-004",
+            "customer_track_id": 104,
+            "product_track_id": 208,
+            "sku_id": "SKU-009",
+            "raw_action": "take",
+            "confidence": 0.84,
+            "confirmed_action": "pending_temporal",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "Menunggu stabilitas temporal 'TAKE' (1/3 frame).",
+            "association": {
+              "associated": true,
+              "customer_track_id": 104,
+              "customer_id": "CUST-004",
+              "session_id": "SES-20261225204309-36C5",
+              "product_track_id": 208,
+              "sku_id": "SKU-009",
+              "meta_category": "milk",
+              "distance_px": 15.0,
+              "iou": 0.0,
+              "score": 1.15625,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-004 (jarak=15.0px, IoU=0.00)."
+            }
+          },
+          {
+            "frame_idx": 2,
+            "session_id": "SES-20261225204309-36C5",
+            "customer_id": "CUST-004",
+            "customer_track_id": 104,
+            "product_track_id": 208,
+            "sku_id": "SKU-009",
+            "raw_action": "take",
+            "confidence": 0.88,
+            "confirmed_action": "pending_temporal",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "Menunggu stabilitas temporal 'TAKE' (2/3 frame).",
+            "association": {
+              "associated": true,
+              "customer_track_id": 104,
+              "customer_id": "CUST-004",
+              "session_id": "SES-20261225204309-36C5",
+              "product_track_id": 208,
+              "sku_id": "SKU-009",
+              "meta_category": "milk",
+              "distance_px": 7.0,
+              "iou": 0.0,
+              "score": 1.20625,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-004 (jarak=7.0px, IoU=0.00)."
+            }
+          },
+          {
+            "frame_idx": 3,
+            "session_id": "SES-20261225204309-36C5",
+            "customer_id": "CUST-004",
+            "customer_track_id": 104,
+            "product_track_id": 208,
+            "sku_id": "SKU-009",
+            "raw_action": "take",
+            "confidence": 0.88,
+            "confirmed_action": "confirmed_take",
+            "cart_modified": true,
+            "cart_delta": 1,
+            "reason": "TAKE terkonfirmasi (3 frame, conf=0.88; produk keluar dari zona rak (in_shelf_zone=False)) -> +1 SKU-009 ke keranjang virtual.",
+            "association": {
+              "associated": true,
+              "customer_track_id": 104,
+              "customer_id": "CUST-004",
+              "session_id": "SES-20261225204309-36C5",
+              "product_track_id": 208,
+              "sku_id": "SKU-009",
+              "meta_category": "milk",
+              "distance_px": 7.0,
+              "iou": 0.10667058477813694,
+              "score": 1.275585880105789,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-004 (jarak=7.0px, IoU=0.11)."
+            }
+          },
+          {
+            "frame_idx": 16,
+            "session_id": "SES-20261225204309-36C5",
+            "customer_id": "CUST-004",
+            "customer_track_id": 104,
+            "product_track_id": 209,
+            "sku_id": "SKU-016",
+            "raw_action": "take",
+            "confidence": 0.82,
+            "confirmed_action": "pending_temporal",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "Menunggu stabilitas temporal 'TAKE' (1/3 frame).",
+            "association": {
+              "associated": true,
+              "customer_track_id": 104,
+              "customer_id": "CUST-004",
+              "session_id": "SES-20261225204309-36C5",
+              "product_track_id": 209,
+              "sku_id": "SKU-016",
+              "meta_category": "tissue",
+              "distance_px": 16.0,
+              "iou": 0.0,
+              "score": 1.15,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-004 (jarak=16.0px, IoU=0.00)."
+            }
+          },
+          {
+            "frame_idx": 17,
+            "session_id": "SES-20261225204309-36C5",
+            "customer_id": "CUST-004",
+            "customer_track_id": 104,
+            "product_track_id": 209,
+            "sku_id": "SKU-016",
+            "raw_action": "take",
+            "confidence": 0.87,
+            "confirmed_action": "pending_temporal",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "Menunggu stabilitas temporal 'TAKE' (2/3 frame).",
+            "association": {
+              "associated": true,
+              "customer_track_id": 104,
+              "customer_id": "CUST-004",
+              "session_id": "SES-20261225204309-36C5",
+              "product_track_id": 209,
+              "sku_id": "SKU-016",
+              "meta_category": "tissue",
+              "distance_px": 6.0,
+              "iou": 0.0,
+              "score": 1.2125,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-004 (jarak=6.0px, IoU=0.00)."
+            }
+          },
+          {
+            "frame_idx": 18,
+            "session_id": "SES-20261225204309-36C5",
+            "customer_id": "CUST-004",
+            "customer_track_id": 104,
+            "product_track_id": 209,
+            "sku_id": "SKU-016",
+            "raw_action": "take",
+            "confidence": 0.8633,
+            "confirmed_action": "confirmed_take",
+            "cart_modified": true,
+            "cart_delta": 1,
+            "reason": "TAKE terkonfirmasi (3 frame, conf=0.86; produk keluar dari zona rak (in_shelf_zone=False)) -> +1 SKU-016 ke keranjang virtual.",
+            "association": {
+              "associated": true,
+              "customer_track_id": 104,
+              "customer_id": "CUST-004",
+              "session_id": "SES-20261225204309-36C5",
+              "product_track_id": 209,
+              "sku_id": "SKU-016",
+              "meta_category": "tissue",
+              "distance_px": 7.0,
+              "iou": 0.11750741839762611,
+              "score": 1.282629821958457,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-004 (jarak=7.0px, IoU=0.12)."
+            }
+          },
+          {
+            "frame_idx": 32,
+            "session_id": "SES-20261225204309-36C5",
+            "customer_id": "CUST-004",
+            "customer_track_id": 104,
+            "product_track_id": 209,
+            "sku_id": "SKU-016",
+            "raw_action": "put",
+            "confidence": 0.83,
+            "confirmed_action": "pending_temporal",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "Menunggu stabilitas temporal 'PUT' (1/3 frame).",
+            "association": {
+              "associated": true,
+              "customer_track_id": 104,
+              "customer_id": "CUST-004",
+              "session_id": "SES-20261225204309-36C5",
+              "product_track_id": 209,
+              "sku_id": "SKU-016",
+              "meta_category": "tissue",
+              "distance_px": 3.0,
+              "iou": 0.08906882591093117,
+              "score": 1.2891447368421052,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-004 (jarak=3.0px, IoU=0.09)."
+            }
+          },
+          {
+            "frame_idx": 33,
+            "session_id": "SES-20261225204309-36C5",
+            "customer_id": "CUST-004",
+            "customer_track_id": 104,
+            "product_track_id": 209,
+            "sku_id": "SKU-016",
+            "raw_action": "put",
+            "confidence": 0.88,
+            "confirmed_action": "pending_temporal",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "Menunggu stabilitas temporal 'PUT' (2/3 frame).",
+            "association": {
+              "associated": true,
+              "customer_track_id": 104,
+              "customer_id": "CUST-004",
+              "session_id": "SES-20261225204309-36C5",
+              "product_track_id": 209,
+              "sku_id": "SKU-016",
+              "meta_category": "tissue",
+              "distance_px": 6.0,
+              "iou": 0.0,
+              "score": 1.2125,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-004 (jarak=6.0px, IoU=0.00)."
+            }
+          },
+          {
+            "frame_idx": 34,
+            "session_id": "SES-20261225204309-36C5",
+            "customer_id": "CUST-004",
+            "customer_track_id": 104,
+            "product_track_id": 209,
+            "sku_id": "SKU-016",
+            "raw_action": "put",
+            "confidence": 0.8733,
+            "confirmed_action": "confirmed_put",
+            "cart_modified": true,
+            "cart_delta": -1,
+            "reason": "PUT terkonfirmasi (3 frame, conf=0.87) -> -1 SKU-016 dari keranjang virtual.",
+            "association": {
+              "associated": true,
+              "customer_track_id": 104,
+              "customer_id": "CUST-004",
+              "session_id": "SES-20261225204309-36C5",
+              "product_track_id": 209,
+              "sku_id": "SKU-016",
+              "meta_category": "tissue",
+              "distance_px": 8.0,
+              "iou": 0.0,
+              "score": 1.2,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-004 (jarak=8.0px, IoU=0.00)."
+            }
+          },
+          {
+            "frame_idx": 48,
+            "session_id": "SES-20261225204309-36C5",
+            "customer_id": "CUST-004",
+            "customer_track_id": 104,
+            "product_track_id": 210,
+            "sku_id": "SKU-012",
+            "raw_action": "put",
+            "confidence": 0.78,
+            "confirmed_action": "pending_temporal",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "Menunggu stabilitas temporal 'PUT' (1/3 frame).",
+            "association": {
+              "associated": true,
+              "customer_track_id": 104,
+              "customer_id": "CUST-004",
+              "session_id": "SES-20261225204309-36C5",
+              "product_track_id": 210,
+              "sku_id": "SKU-012",
+              "meta_category": "gum",
+              "distance_px": 17.0,
+              "iou": 0.0,
+              "score": 1.14375,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-004 (jarak=17.0px, IoU=0.00)."
+            }
+          },
+          {
+            "frame_idx": 49,
+            "session_id": "SES-20261225204309-36C5",
+            "customer_id": "CUST-004",
+            "customer_track_id": 104,
+            "product_track_id": 210,
+            "sku_id": "SKU-012",
+            "raw_action": "put",
+            "confidence": 0.8,
+            "confirmed_action": "pending_temporal",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "Menunggu stabilitas temporal 'PUT' (2/3 frame).",
+            "association": {
+              "associated": true,
+              "customer_track_id": 104,
+              "customer_id": "CUST-004",
+              "session_id": "SES-20261225204309-36C5",
+              "product_track_id": 210,
+              "sku_id": "SKU-012",
+              "meta_category": "gum",
+              "distance_px": 17.0,
+              "iou": 0.0,
+              "score": 1.14375,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-004 (jarak=17.0px, IoU=0.00)."
+            }
+          },
+          {
+            "frame_idx": 50,
+            "session_id": "SES-20261225204309-36C5",
+            "customer_id": "CUST-004",
+            "customer_track_id": 104,
+            "product_track_id": 210,
+            "sku_id": "SKU-012",
+            "raw_action": "put",
+            "confidence": 0.8,
+            "confirmed_action": "rejected_not_in_cart",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "PUT ditolak: produk SKU-012 tidak ada di keranjang virtual pelanggan CUST-004 (mencegah pengurangan palsu).",
+            "association": {
+              "associated": true,
+              "customer_track_id": 104,
+              "customer_id": "CUST-004",
+              "session_id": "SES-20261225204309-36C5",
+              "product_track_id": 210,
+              "sku_id": "SKU-012",
+              "meta_category": "gum",
+              "distance_px": 17.0,
+              "iou": 0.0,
+              "score": 1.14375,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-004 (jarak=17.0px, IoU=0.00)."
+            }
+          }
+        ],
+        "receipts": [
+          {
+            "receipt_id": "RCPT-SES-20261225204309-36C5",
+            "store_name": "Cashierless Supermarket (Simulasi Amazon Go)",
+            "session_id": "SES-20261225204309-36C5",
+            "customer_id": "CUST-004",
+            "customer_name": "Dewi Lestari",
+            "status": "completed",
+            "already_completed": false,
+            "started_at": "2026-12-25T20:43:09+00:00",
+            "ended_at": "2026-12-25T20:43:09+00:00",
+            "duration_seconds": 0,
+            "items": [
+              {
+                "sku_id": "SKU-009",
+                "name": "Susu UHT Full Cream 250ml",
+                "meta_category": "milk",
+                "quantity": 1,
+                "unit_price_idr": 7500,
+                "unit_price_formatted": "Rp 7.500",
+                "subtotal_idr": 7500,
+                "subtotal_formatted": "Rp 7.500"
+              }
+            ],
+            "total_unique_skus": 1,
+            "total_items": 1,
+            "total_amount_idr": 7500,
+            "total_amount_formatted": "Rp 7.500",
+            "currency": "IDR",
+            "payment_method": "Auto-Debit Akun Pelanggan (Just Walk Out)",
+            "event_summary": {
+              "pending_temporal": 8,
+              "confirmed_take": 2,
+              "confirmed_put": 1,
+              "rejected_not_in_cart": 1
+            }
+          }
+        ],
+        "metrics": {
+          "item_accuracy": 1.0,
+          "exact_cart_match": true,
+          "false_additions": 0,
+          "false_removals": 0,
+          "missed_additions": 0,
+          "missed_removals": 0,
+          "association_success_rate": 1.0,
+          "expected_cart": {
+            "CUST-004": {
+              "SKU-009": 1
+            }
+          },
+          "predicted_cart": {
+            "CUST-004": {
+              "SKU-009": 1
+            }
+          },
+          "total_gt_events": 3,
+          "total_confirmed_takes": 2,
+          "total_confirmed_puts": 1,
+          "total_ignored_touches": 0,
+          "total_rejected_events": 1
+        },
+        "frames": [
+          {
+            "frame_idx": 1,
+            "raw_action": "take",
+            "confidence": 0.84,
+            "customers": [
+              {
+                "customer_id": "CUST-004",
+                "track_id": 104,
+                "bbox": [
+                  135.0,
+                  220.0,
+                  225.0,
+                  360.0
+                ],
+                "hand_point": [
+                  180.0,
+                  140.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-009",
+                "meta_category": "milk",
+                "track_id": 208,
+                "bbox": [
+                  158.0,
+                  97.0,
+                  202.0,
+                  153.0
+                ],
+                "in_shelf_zone": true
+              }
+            ]
+          },
+          {
+            "frame_idx": 2,
+            "raw_action": "take",
+            "confidence": 0.88,
+            "customers": [
+              {
+                "customer_id": "CUST-004",
+                "track_id": 104,
+                "bbox": [
+                  135.0,
+                  220.0,
+                  225.0,
+                  360.0
+                ],
+                "hand_point": [
+                  180.0,
+                  172.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-009",
+                "meta_category": "milk",
+                "track_id": 208,
+                "bbox": [
+                  158.0,
+                  137.0,
+                  202.0,
+                  193.0
+                ],
+                "in_shelf_zone": true
+              }
+            ]
+          },
+          {
+            "frame_idx": 3,
+            "raw_action": "take",
+            "confidence": 0.92,
+            "customers": [
+              {
+                "customer_id": "CUST-004",
+                "track_id": 104,
+                "bbox": [
+                  135.0,
+                  220.0,
+                  225.0,
+                  360.0
+                ],
+                "hand_point": [
+                  180.0,
+                  232.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-009",
+                "meta_category": "milk",
+                "track_id": 208,
+                "bbox": [
+                  158.0,
+                  197.0,
+                  202.0,
+                  253.0
+                ],
+                "in_shelf_zone": false
+              }
+            ]
+          },
+          {
+            "frame_idx": 16,
+            "raw_action": "take",
+            "confidence": 0.82,
+            "customers": [
+              {
+                "customer_id": "CUST-004",
+                "track_id": 104,
+                "bbox": [
+                  305.0,
+                  220.0,
+                  395.0,
+                  360.0
+                ],
+                "hand_point": [
+                  350.0,
+                  138.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-016",
+                "meta_category": "tissue",
+                "track_id": 209,
+                "bbox": [
+                  328.0,
+                  94.0,
+                  372.0,
+                  150.0
+                ],
+                "in_shelf_zone": true
+              }
+            ]
+          },
+          {
+            "frame_idx": 17,
+            "raw_action": "take",
+            "confidence": 0.87,
+            "customers": [
+              {
+                "customer_id": "CUST-004",
+                "track_id": 104,
+                "bbox": [
+                  305.0,
+                  220.0,
+                  395.0,
+                  360.0
+                ],
+                "hand_point": [
+                  350.0,
+                  174.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-016",
+                "meta_category": "tissue",
+                "track_id": 209,
+                "bbox": [
+                  328.0,
+                  140.0,
+                  372.0,
+                  196.0
+                ],
+                "in_shelf_zone": true
+              }
+            ]
+          },
+          {
+            "frame_idx": 18,
+            "raw_action": "take",
+            "confidence": 0.9,
+            "customers": [
+              {
+                "customer_id": "CUST-004",
+                "track_id": 104,
+                "bbox": [
+                  305.0,
+                  220.0,
+                  395.0,
+                  360.0
+                ],
+                "hand_point": [
+                  350.0,
+                  235.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-016",
+                "meta_category": "tissue",
+                "track_id": 209,
+                "bbox": [
+                  328.0,
+                  200.0,
+                  372.0,
+                  256.0
+                ],
+                "in_shelf_zone": false
+              }
+            ]
+          },
+          {
+            "frame_idx": 32,
+            "raw_action": "put",
+            "confidence": 0.83,
+            "customers": [
+              {
+                "customer_id": "CUST-004",
+                "track_id": 104,
+                "bbox": [
+                  305.0,
+                  215.0,
+                  395.0,
+                  355.0
+                ],
+                "hand_point": [
+                  350.0,
+                  218.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-016",
+                "meta_category": "tissue",
+                "track_id": 209,
+                "bbox": [
+                  328.0,
+                  187.0,
+                  372.0,
+                  243.0
+                ],
+                "in_shelf_zone": false
+              }
+            ]
+          },
+          {
+            "frame_idx": 33,
+            "raw_action": "put",
+            "confidence": 0.88,
+            "customers": [
+              {
+                "customer_id": "CUST-004",
+                "track_id": 104,
+                "bbox": [
+                  305.0,
+                  215.0,
+                  395.0,
+                  355.0
+                ],
+                "hand_point": [
+                  350.0,
+                  166.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-016",
+                "meta_category": "tissue",
+                "track_id": 209,
+                "bbox": [
+                  328.0,
+                  132.0,
+                  372.0,
+                  188.0
+                ],
+                "in_shelf_zone": true
+              }
+            ]
+          },
+          {
+            "frame_idx": 34,
+            "raw_action": "put",
+            "confidence": 0.91,
+            "customers": [
+              {
+                "customer_id": "CUST-004",
+                "track_id": 104,
+                "bbox": [
+                  305.0,
+                  215.0,
+                  395.0,
+                  355.0
+                ],
+                "hand_point": [
+                  350.0,
+                  132.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-016",
+                "meta_category": "tissue",
+                "track_id": 209,
+                "bbox": [
+                  328.0,
+                  96.0,
+                  372.0,
+                  152.0
+                ],
+                "in_shelf_zone": true
+              }
+            ]
+          },
+          {
+            "frame_idx": 48,
+            "raw_action": "put",
+            "confidence": 0.78,
+            "customers": [
+              {
+                "customer_id": "CUST-004",
+                "track_id": 104,
+                "bbox": [
+                  450.0,
+                  215.0,
+                  540.0,
+                  355.0
+                ],
+                "hand_point": [
+                  495.0,
+                  145.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-012",
+                "meta_category": "gum",
+                "track_id": 210,
+                "bbox": [
+                  473.0,
+                  100.0,
+                  517.0,
+                  156.0
+                ],
+                "in_shelf_zone": true
+              }
+            ]
+          },
+          {
+            "frame_idx": 49,
+            "raw_action": "put",
+            "confidence": 0.8,
+            "customers": [
+              {
+                "customer_id": "CUST-004",
+                "track_id": 104,
+                "bbox": [
+                  450.0,
+                  215.0,
+                  540.0,
+                  355.0
+                ],
+                "hand_point": [
+                  495.0,
+                  145.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-012",
+                "meta_category": "gum",
+                "track_id": 210,
+                "bbox": [
+                  473.0,
+                  100.0,
+                  517.0,
+                  156.0
+                ],
+                "in_shelf_zone": true
+              }
+            ]
+          },
+          {
+            "frame_idx": 50,
+            "raw_action": "put",
+            "confidence": 0.82,
+            "customers": [
+              {
+                "customer_id": "CUST-004",
+                "track_id": 104,
+                "bbox": [
+                  450.0,
+                  215.0,
+                  540.0,
+                  355.0
+                ],
+                "hand_point": [
+                  495.0,
+                  145.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-012",
+                "meta_category": "gum",
+                "track_id": 210,
+                "bbox": [
+                  473.0,
+                  100.0,
+                  517.0,
+                  156.0
+                ],
+                "in_shelf_zone": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "scenario_id": 5,
+        "code": "scenario_5_multi_customer",
+        "title": "Skenario 5: Multi-Customer Belanja Bersamaan",
+        "description": "Pelanggan CUST-001 dan CUST-002 check-in bersamaan di area rak berbeda. CUST-001 mengambil Teh Botol (SKU-007) & Chitato (SKU-001), sedangkan CUST-002 mengambil Kopi Instan (SKU-004) dan menyentuh Cokelat (SKU-011).",
+        "expected_behavior": "Asosiasi tangan-produk memisahkan keranjang kedua pelanggan dengan tepat (association_success_rate = 100%) dan menerbitkan 2 struk terpisah.",
+        "shelf_roi": [
+          40.0,
+          40.0,
+          600.0,
+          200.0
+        ],
+        "sessions": [
+          {
+            "customer_id": "CUST-001",
+            "customer_name": "Budi Santoso",
+            "track_id": 101,
+            "session_id": "SES-20261225204309-8A24",
+            "cart": {
+              "SKU-001": 1,
+              "SKU-007": 1
+            },
+            "total_amount_idr": 19000,
+            "total_items": 2
+          },
+          {
+            "customer_id": "CUST-002",
+            "customer_name": "Siti Rahmawati",
+            "track_id": 102,
+            "session_id": "SES-20261225204309-1EB3",
+            "cart": {
+              "SKU-004": 1
+            },
+            "total_amount_idr": 14500,
+            "total_items": 1
+          }
+        ],
+        "ground_truth_events": [
+          {
+            "customer_id": "CUST-001",
+            "sku_id": "SKU-007",
+            "action": "take"
+          },
+          {
+            "customer_id": "CUST-002",
+            "sku_id": "SKU-004",
+            "action": "take"
+          },
+          {
+            "customer_id": "CUST-001",
+            "sku_id": "SKU-001",
+            "action": "take"
+          },
+          {
+            "customer_id": "CUST-002",
+            "sku_id": "SKU-011",
+            "action": "touch"
+          }
+        ],
+        "decisions": [
+          {
+            "frame_idx": 1,
+            "session_id": "SES-20261225204309-8A24",
+            "customer_id": "CUST-001",
+            "customer_track_id": 101,
+            "product_track_id": 211,
+            "sku_id": "SKU-007",
+            "raw_action": "take",
+            "confidence": 0.82,
+            "confirmed_action": "pending_temporal",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "Menunggu stabilitas temporal 'TAKE' (1/3 frame).",
+            "association": {
+              "associated": true,
+              "customer_track_id": 101,
+              "customer_id": "CUST-001",
+              "session_id": "SES-20261225204309-8A24",
+              "product_track_id": 211,
+              "sku_id": "SKU-007",
+              "meta_category": "drink",
+              "distance_px": 16.1245154965971,
+              "iou": 0.0,
+              "score": 1.1492217781462681,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-001 (jarak=16.1px, IoU=0.00)."
+            }
+          },
+          {
+            "frame_idx": 2,
+            "session_id": "SES-20261225204309-8A24",
+            "customer_id": "CUST-001",
+            "customer_track_id": 101,
+            "product_track_id": 211,
+            "sku_id": "SKU-007",
+            "raw_action": "take",
+            "confidence": 0.88,
+            "confirmed_action": "pending_temporal",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "Menunggu stabilitas temporal 'TAKE' (2/3 frame).",
+            "association": {
+              "associated": true,
+              "customer_track_id": 101,
+              "customer_id": "CUST-001",
+              "session_id": "SES-20261225204309-8A24",
+              "product_track_id": 211,
+              "sku_id": "SKU-007",
+              "meta_category": "drink",
+              "distance_px": 6.324555320336759,
+              "iou": 0.0,
+              "score": 1.2104715292478954,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-001 (jarak=6.3px, IoU=0.00)."
+            }
+          },
+          {
+            "frame_idx": 3,
+            "session_id": "SES-20261225204309-8A24",
+            "customer_id": "CUST-001",
+            "customer_track_id": 101,
+            "product_track_id": 211,
+            "sku_id": "SKU-007",
+            "raw_action": "take",
+            "confidence": 0.8767,
+            "confirmed_action": "confirmed_take",
+            "cart_modified": true,
+            "cart_delta": 1,
+            "reason": "TAKE terkonfirmasi (3 frame, conf=0.88; produk keluar dari zona rak (in_shelf_zone=False)) -> +1 SKU-007 ke keranjang virtual.",
+            "association": {
+              "associated": true,
+              "customer_track_id": 101,
+              "customer_id": "CUST-001",
+              "session_id": "SES-20261225204309-8A24",
+              "product_track_id": 211,
+              "sku_id": "SKU-007",
+              "meta_category": "drink",
+              "distance_px": 6.324555320336759,
+              "iou": 0.11025943396226415,
+              "score": 1.282140161323367,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-001 (jarak=6.3px, IoU=0.11)."
+            }
+          },
+          {
+            "frame_idx": 12,
+            "session_id": "SES-20261225204309-1EB3",
+            "customer_id": "CUST-002",
+            "customer_track_id": 102,
+            "product_track_id": 212,
+            "sku_id": "SKU-004",
+            "raw_action": "take",
+            "confidence": 0.83,
+            "confirmed_action": "pending_temporal",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "Menunggu stabilitas temporal 'TAKE' (1/3 frame).",
+            "association": {
+              "associated": true,
+              "customer_track_id": 102,
+              "customer_id": "CUST-002",
+              "session_id": "SES-20261225204309-1EB3",
+              "product_track_id": 212,
+              "sku_id": "SKU-004",
+              "meta_category": "instant_drink",
+              "distance_px": 16.0,
+              "iou": 0.0,
+              "score": 1.15,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-002 (jarak=16.0px, IoU=0.00)."
+            }
+          },
+          {
+            "frame_idx": 13,
+            "session_id": "SES-20261225204309-1EB3",
+            "customer_id": "CUST-002",
+            "customer_track_id": 102,
+            "product_track_id": 212,
+            "sku_id": "SKU-004",
+            "raw_action": "take",
+            "confidence": 0.89,
+            "confirmed_action": "pending_temporal",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "Menunggu stabilitas temporal 'TAKE' (2/3 frame).",
+            "association": {
+              "associated": true,
+              "customer_track_id": 102,
+              "customer_id": "CUST-002",
+              "session_id": "SES-20261225204309-1EB3",
+              "product_track_id": 212,
+              "sku_id": "SKU-004",
+              "meta_category": "instant_drink",
+              "distance_px": 6.0,
+              "iou": 0.0,
+              "score": 1.2125,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-002 (jarak=6.0px, IoU=0.00)."
+            }
+          },
+          {
+            "frame_idx": 14,
+            "session_id": "SES-20261225204309-1EB3",
+            "customer_id": "CUST-002",
+            "customer_track_id": 102,
+            "product_track_id": 212,
+            "sku_id": "SKU-004",
+            "raw_action": "take",
+            "confidence": 0.8767,
+            "confirmed_action": "confirmed_take",
+            "cart_modified": true,
+            "cart_delta": 1,
+            "reason": "TAKE terkonfirmasi (3 frame, conf=0.88; produk keluar dari zona rak (in_shelf_zone=False)) -> +1 SKU-004 ke keranjang virtual.",
+            "association": {
+              "associated": true,
+              "customer_track_id": 102,
+              "customer_id": "CUST-002",
+              "session_id": "SES-20261225204309-1EB3",
+              "product_track_id": 212,
+              "sku_id": "SKU-004",
+              "meta_category": "instant_drink",
+              "distance_px": 6.0,
+              "iou": 0.11750741839762611,
+              "score": 1.288879821958457,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-002 (jarak=6.0px, IoU=0.12)."
+            }
+          },
+          {
+            "frame_idx": 24,
+            "session_id": "SES-20261225204309-8A24",
+            "customer_id": "CUST-001",
+            "customer_track_id": 101,
+            "product_track_id": 213,
+            "sku_id": "SKU-001",
+            "raw_action": "take",
+            "confidence": 0.85,
+            "confirmed_action": "pending_temporal",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "Menunggu stabilitas temporal 'TAKE' (1/3 frame).",
+            "association": {
+              "associated": true,
+              "customer_track_id": 101,
+              "customer_id": "CUST-001",
+              "session_id": "SES-20261225204309-8A24",
+              "product_track_id": 213,
+              "sku_id": "SKU-001",
+              "meta_category": "puffed_food",
+              "distance_px": 15.0,
+              "iou": 0.0,
+              "score": 1.15625,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-001 (jarak=15.0px, IoU=0.00)."
+            }
+          },
+          {
+            "frame_idx": 25,
+            "session_id": "SES-20261225204309-8A24",
+            "customer_id": "CUST-001",
+            "customer_track_id": 101,
+            "product_track_id": 213,
+            "sku_id": "SKU-001",
+            "raw_action": "take",
+            "confidence": 0.88,
+            "confirmed_action": "pending_temporal",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "Menunggu stabilitas temporal 'TAKE' (2/3 frame).",
+            "association": {
+              "associated": true,
+              "customer_track_id": 101,
+              "customer_id": "CUST-001",
+              "session_id": "SES-20261225204309-8A24",
+              "product_track_id": 213,
+              "sku_id": "SKU-001",
+              "meta_category": "puffed_food",
+              "distance_px": 6.0,
+              "iou": 0.0,
+              "score": 1.2125,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-001 (jarak=6.0px, IoU=0.00)."
+            }
+          },
+          {
+            "frame_idx": 26,
+            "session_id": "SES-20261225204309-8A24",
+            "customer_id": "CUST-001",
+            "customer_track_id": 101,
+            "product_track_id": 213,
+            "sku_id": "SKU-001",
+            "raw_action": "take",
+            "confidence": 0.8833,
+            "confirmed_action": "confirmed_take",
+            "cart_modified": true,
+            "cart_delta": 1,
+            "reason": "TAKE terkonfirmasi (3 frame, conf=0.88; produk keluar dari zona rak (in_shelf_zone=False)) -> +1 SKU-001 ke keranjang virtual.",
+            "association": {
+              "associated": true,
+              "customer_track_id": 101,
+              "customer_id": "CUST-001",
+              "session_id": "SES-20261225204309-8A24",
+              "product_track_id": 213,
+              "sku_id": "SKU-001",
+              "meta_category": "puffed_food",
+              "distance_px": 6.0,
+              "iou": 0.12485065710872162,
+              "score": 1.2936529271206691,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-001 (jarak=6.0px, IoU=0.12)."
+            }
+          },
+          {
+            "frame_idx": 34,
+            "session_id": "SES-20261225204309-1EB3",
+            "customer_id": "CUST-002",
+            "customer_track_id": 102,
+            "product_track_id": 214,
+            "sku_id": "SKU-011",
+            "raw_action": "touch",
+            "confidence": 0.87,
+            "confirmed_action": "ignored_touch",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "Interaksi TOUCH diabaikan: pelanggan hanya menyentuh/memeriksa produk tanpa mengambil; keranjang virtual tidak berubah.",
+            "association": {
+              "associated": true,
+              "customer_track_id": 102,
+              "customer_id": "CUST-002",
+              "session_id": "SES-20261225204309-1EB3",
+              "product_track_id": 214,
+              "sku_id": "SKU-011",
+              "meta_category": "chocolate",
+              "distance_px": 12.0,
+              "iou": 0.0,
+              "score": 1.175,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-002 (jarak=12.0px, IoU=0.00)."
+            }
+          },
+          {
+            "frame_idx": 35,
+            "session_id": "SES-20261225204309-1EB3",
+            "customer_id": "CUST-002",
+            "customer_track_id": 102,
+            "product_track_id": 214,
+            "sku_id": "SKU-011",
+            "raw_action": "touch",
+            "confidence": 0.9,
+            "confirmed_action": "ignored_touch",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "Interaksi TOUCH diabaikan: pelanggan hanya menyentuh/memeriksa produk tanpa mengambil; keranjang virtual tidak berubah.",
+            "association": {
+              "associated": true,
+              "customer_track_id": 102,
+              "customer_id": "CUST-002",
+              "session_id": "SES-20261225204309-1EB3",
+              "product_track_id": 214,
+              "sku_id": "SKU-011",
+              "meta_category": "chocolate",
+              "distance_px": 12.0,
+              "iou": 0.0,
+              "score": 1.175,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-002 (jarak=12.0px, IoU=0.00)."
+            }
+          },
+          {
+            "frame_idx": 36,
+            "session_id": "SES-20261225204309-1EB3",
+            "customer_id": "CUST-002",
+            "customer_track_id": 102,
+            "product_track_id": 214,
+            "sku_id": "SKU-011",
+            "raw_action": "touch",
+            "confidence": 0.88,
+            "confirmed_action": "ignored_touch",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "Interaksi TOUCH diabaikan: pelanggan hanya menyentuh/memeriksa produk tanpa mengambil; keranjang virtual tidak berubah.",
+            "association": {
+              "associated": true,
+              "customer_track_id": 102,
+              "customer_id": "CUST-002",
+              "session_id": "SES-20261225204309-1EB3",
+              "product_track_id": 214,
+              "sku_id": "SKU-011",
+              "meta_category": "chocolate",
+              "distance_px": 12.0,
+              "iou": 0.0,
+              "score": 1.175,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-002 (jarak=12.0px, IoU=0.00)."
+            }
+          }
+        ],
+        "receipts": [
+          {
+            "receipt_id": "RCPT-SES-20261225204309-8A24",
+            "store_name": "Cashierless Supermarket (Simulasi Amazon Go)",
+            "session_id": "SES-20261225204309-8A24",
+            "customer_id": "CUST-001",
+            "customer_name": "Budi Santoso",
+            "status": "completed",
+            "already_completed": false,
+            "started_at": "2026-12-25T20:43:09+00:00",
+            "ended_at": "2026-12-25T20:43:09+00:00",
+            "duration_seconds": 0,
+            "items": [
+              {
+                "sku_id": "SKU-001",
+                "name": "Chitato Sapi Panggang 68g",
+                "meta_category": "puffed_food",
+                "quantity": 1,
+                "unit_price_idr": 12500,
+                "unit_price_formatted": "Rp 12.500",
+                "subtotal_idr": 12500,
+                "subtotal_formatted": "Rp 12.500"
+              },
+              {
+                "sku_id": "SKU-007",
+                "name": "Teh Botol Melati Dingin 450ml",
+                "meta_category": "drink",
+                "quantity": 1,
+                "unit_price_idr": 6500,
+                "unit_price_formatted": "Rp 6.500",
+                "subtotal_idr": 6500,
+                "subtotal_formatted": "Rp 6.500"
+              }
+            ],
+            "total_unique_skus": 2,
+            "total_items": 2,
+            "total_amount_idr": 19000,
+            "total_amount_formatted": "Rp 19.000",
+            "currency": "IDR",
+            "payment_method": "Auto-Debit Akun Pelanggan (Just Walk Out)",
+            "event_summary": {
+              "pending_temporal": 4,
+              "confirmed_take": 2
+            }
+          },
+          {
+            "receipt_id": "RCPT-SES-20261225204309-1EB3",
+            "store_name": "Cashierless Supermarket (Simulasi Amazon Go)",
+            "session_id": "SES-20261225204309-1EB3",
+            "customer_id": "CUST-002",
+            "customer_name": "Siti Rahmawati",
+            "status": "completed",
+            "already_completed": false,
+            "started_at": "2026-12-25T20:43:09+00:00",
+            "ended_at": "2026-12-25T20:43:09+00:00",
+            "duration_seconds": 0,
+            "items": [
+              {
+                "sku_id": "SKU-004",
+                "name": "Kopi Instan Cappuccino 5 Sachet",
+                "meta_category": "instant_drink",
+                "quantity": 1,
+                "unit_price_idr": 14500,
+                "unit_price_formatted": "Rp 14.500",
+                "subtotal_idr": 14500,
+                "subtotal_formatted": "Rp 14.500"
+              }
+            ],
+            "total_unique_skus": 1,
+            "total_items": 1,
+            "total_amount_idr": 14500,
+            "total_amount_formatted": "Rp 14.500",
+            "currency": "IDR",
+            "payment_method": "Auto-Debit Akun Pelanggan (Just Walk Out)",
+            "event_summary": {
+              "pending_temporal": 2,
+              "confirmed_take": 1,
+              "ignored_touch": 3
+            }
+          }
+        ],
+        "metrics": {
+          "item_accuracy": 1.0,
+          "exact_cart_match": true,
+          "false_additions": 0,
+          "false_removals": 0,
+          "missed_additions": 0,
+          "missed_removals": 0,
+          "association_success_rate": 1.0,
+          "expected_cart": {
+            "CUST-001": {
+              "SKU-001": 1,
+              "SKU-007": 1
+            },
+            "CUST-002": {
+              "SKU-004": 1
+            }
+          },
+          "predicted_cart": {
+            "CUST-001": {
+              "SKU-001": 1,
+              "SKU-007": 1
+            },
+            "CUST-002": {
+              "SKU-004": 1
+            }
+          },
+          "total_gt_events": 4,
+          "total_confirmed_takes": 3,
+          "total_confirmed_puts": 0,
+          "total_ignored_touches": 3,
+          "total_rejected_events": 0
+        },
+        "frames": [
+          {
+            "frame_idx": 1,
+            "raw_action": "take",
+            "confidence": 0.82,
+            "customers": [
+              {
+                "customer_id": "CUST-001",
+                "track_id": 101,
+                "bbox": [
+                  105.0,
+                  220.0,
+                  195.0,
+                  360.0
+                ],
+                "hand_point": [
+                  152.0,
+                  138.0
+                ]
+              },
+              {
+                "customer_id": "CUST-002",
+                "track_id": 102,
+                "bbox": [
+                  425.0,
+                  230.0,
+                  515.0,
+                  370.0
+                ],
+                "hand_point": [
+                  470.0,
+                  240.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-007",
+                "meta_category": "drink",
+                "track_id": 211,
+                "bbox": [
+                  128.0,
+                  94.0,
+                  172.0,
+                  150.0
+                ],
+                "in_shelf_zone": true
+              },
+              {
+                "sku_id": "SKU-004",
+                "meta_category": "instant_drink",
+                "track_id": 212,
+                "bbox": [
+                  446.0,
+                  94.0,
+                  490.0,
+                  150.0
+                ],
+                "in_shelf_zone": true
+              }
+            ]
+          },
+          {
+            "frame_idx": 2,
+            "raw_action": "take",
+            "confidence": 0.88,
+            "customers": [
+              {
+                "customer_id": "CUST-001",
+                "track_id": 101,
+                "bbox": [
+                  105.0,
+                  220.0,
+                  195.0,
+                  360.0
+                ],
+                "hand_point": [
+                  152.0,
+                  174.0
+                ]
+              },
+              {
+                "customer_id": "CUST-002",
+                "track_id": 102,
+                "bbox": [
+                  425.0,
+                  230.0,
+                  515.0,
+                  370.0
+                ],
+                "hand_point": [
+                  470.0,
+                  240.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-007",
+                "meta_category": "drink",
+                "track_id": 211,
+                "bbox": [
+                  128.0,
+                  140.0,
+                  172.0,
+                  196.0
+                ],
+                "in_shelf_zone": true
+              },
+              {
+                "sku_id": "SKU-004",
+                "meta_category": "instant_drink",
+                "track_id": 212,
+                "bbox": [
+                  446.0,
+                  94.0,
+                  490.0,
+                  150.0
+                ],
+                "in_shelf_zone": true
+              }
+            ]
+          },
+          {
+            "frame_idx": 3,
+            "raw_action": "take",
+            "confidence": 0.93,
+            "customers": [
+              {
+                "customer_id": "CUST-001",
+                "track_id": 101,
+                "bbox": [
+                  105.0,
+                  220.0,
+                  195.0,
+                  360.0
+                ],
+                "hand_point": [
+                  152.0,
+                  232.0
+                ]
+              },
+              {
+                "customer_id": "CUST-002",
+                "track_id": 102,
+                "bbox": [
+                  425.0,
+                  230.0,
+                  515.0,
+                  370.0
+                ],
+                "hand_point": [
+                  470.0,
+                  240.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-007",
+                "meta_category": "drink",
+                "track_id": 211,
+                "bbox": [
+                  128.0,
+                  198.0,
+                  172.0,
+                  254.0
+                ],
+                "in_shelf_zone": false
+              },
+              {
+                "sku_id": "SKU-004",
+                "meta_category": "instant_drink",
+                "track_id": 212,
+                "bbox": [
+                  446.0,
+                  94.0,
+                  490.0,
+                  150.0
+                ],
+                "in_shelf_zone": true
+              }
+            ]
+          },
+          {
+            "frame_idx": 12,
+            "raw_action": "take",
+            "confidence": 0.83,
+            "customers": [
+              {
+                "customer_id": "CUST-001",
+                "track_id": 101,
+                "bbox": [
+                  175.0,
+                  225.0,
+                  265.0,
+                  365.0
+                ],
+                "hand_point": [
+                  220.0,
+                  245.0
+                ]
+              },
+              {
+                "customer_id": "CUST-002",
+                "track_id": 102,
+                "bbox": [
+                  425.0,
+                  220.0,
+                  515.0,
+                  360.0
+                ],
+                "hand_point": [
+                  468.0,
+                  140.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-004",
+                "meta_category": "instant_drink",
+                "track_id": 212,
+                "bbox": [
+                  446.0,
+                  96.0,
+                  490.0,
+                  152.0
+                ],
+                "in_shelf_zone": true
+              },
+              {
+                "sku_id": "SKU-001",
+                "meta_category": "puffed_food",
+                "track_id": 213,
+                "bbox": [
+                  198.0,
+                  94.0,
+                  242.0,
+                  150.0
+                ],
+                "in_shelf_zone": true
+              }
+            ]
+          },
+          {
+            "frame_idx": 13,
+            "raw_action": "take",
+            "confidence": 0.89,
+            "customers": [
+              {
+                "customer_id": "CUST-001",
+                "track_id": 101,
+                "bbox": [
+                  175.0,
+                  225.0,
+                  265.0,
+                  365.0
+                ],
+                "hand_point": [
+                  220.0,
+                  245.0
+                ]
+              },
+              {
+                "customer_id": "CUST-002",
+                "track_id": 102,
+                "bbox": [
+                  425.0,
+                  220.0,
+                  515.0,
+                  360.0
+                ],
+                "hand_point": [
+                  468.0,
+                  176.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-004",
+                "meta_category": "instant_drink",
+                "track_id": 212,
+                "bbox": [
+                  446.0,
+                  142.0,
+                  490.0,
+                  198.0
+                ],
+                "in_shelf_zone": true
+              },
+              {
+                "sku_id": "SKU-001",
+                "meta_category": "puffed_food",
+                "track_id": 213,
+                "bbox": [
+                  198.0,
+                  94.0,
+                  242.0,
+                  150.0
+                ],
+                "in_shelf_zone": true
+              }
+            ]
+          },
+          {
+            "frame_idx": 14,
+            "raw_action": "take",
+            "confidence": 0.91,
+            "customers": [
+              {
+                "customer_id": "CUST-001",
+                "track_id": 101,
+                "bbox": [
+                  175.0,
+                  225.0,
+                  265.0,
+                  365.0
+                ],
+                "hand_point": [
+                  220.0,
+                  245.0
+                ]
+              },
+              {
+                "customer_id": "CUST-002",
+                "track_id": 102,
+                "bbox": [
+                  425.0,
+                  220.0,
+                  515.0,
+                  360.0
+                ],
+                "hand_point": [
+                  468.0,
+                  234.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-004",
+                "meta_category": "instant_drink",
+                "track_id": 212,
+                "bbox": [
+                  446.0,
+                  200.0,
+                  490.0,
+                  256.0
+                ],
+                "in_shelf_zone": false
+              },
+              {
+                "sku_id": "SKU-001",
+                "meta_category": "puffed_food",
+                "track_id": 213,
+                "bbox": [
+                  198.0,
+                  94.0,
+                  242.0,
+                  150.0
+                ],
+                "in_shelf_zone": true
+              }
+            ]
+          },
+          {
+            "frame_idx": 24,
+            "raw_action": "take",
+            "confidence": 0.85,
+            "customers": [
+              {
+                "customer_id": "CUST-001",
+                "track_id": 101,
+                "bbox": [
+                  175.0,
+                  220.0,
+                  265.0,
+                  360.0
+                ],
+                "hand_point": [
+                  220.0,
+                  140.0
+                ]
+              },
+              {
+                "customer_id": "CUST-002",
+                "track_id": 102,
+                "bbox": [
+                  475.0,
+                  225.0,
+                  565.0,
+                  365.0
+                ],
+                "hand_point": [
+                  520.0,
+                  220.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-001",
+                "meta_category": "puffed_food",
+                "track_id": 213,
+                "bbox": [
+                  198.0,
+                  97.0,
+                  242.0,
+                  153.0
+                ],
+                "in_shelf_zone": true
+              },
+              {
+                "sku_id": "SKU-011",
+                "meta_category": "chocolate",
+                "track_id": 214,
+                "bbox": [
+                  500.0,
+                  94.0,
+                  544.0,
+                  150.0
+                ],
+                "in_shelf_zone": true
+              }
+            ]
+          },
+          {
+            "frame_idx": 25,
+            "raw_action": "take",
+            "confidence": 0.88,
+            "customers": [
+              {
+                "customer_id": "CUST-001",
+                "track_id": 101,
+                "bbox": [
+                  175.0,
+                  220.0,
+                  265.0,
+                  360.0
+                ],
+                "hand_point": [
+                  220.0,
+                  178.0
+                ]
+              },
+              {
+                "customer_id": "CUST-002",
+                "track_id": 102,
+                "bbox": [
+                  475.0,
+                  225.0,
+                  565.0,
+                  365.0
+                ],
+                "hand_point": [
+                  520.0,
+                  220.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-001",
+                "meta_category": "puffed_food",
+                "track_id": 213,
+                "bbox": [
+                  198.0,
+                  144.0,
+                  242.0,
+                  200.0
+                ],
+                "in_shelf_zone": true
+              },
+              {
+                "sku_id": "SKU-011",
+                "meta_category": "chocolate",
+                "track_id": 214,
+                "bbox": [
+                  500.0,
+                  94.0,
+                  544.0,
+                  150.0
+                ],
+                "in_shelf_zone": true
+              }
+            ]
+          },
+          {
+            "frame_idx": 26,
+            "raw_action": "take",
+            "confidence": 0.92,
+            "customers": [
+              {
+                "customer_id": "CUST-001",
+                "track_id": 101,
+                "bbox": [
+                  175.0,
+                  220.0,
+                  265.0,
+                  360.0
+                ],
+                "hand_point": [
+                  220.0,
+                  236.0
+                ]
+              },
+              {
+                "customer_id": "CUST-002",
+                "track_id": 102,
+                "bbox": [
+                  475.0,
+                  225.0,
+                  565.0,
+                  365.0
+                ],
+                "hand_point": [
+                  520.0,
+                  220.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-001",
+                "meta_category": "puffed_food",
+                "track_id": 213,
+                "bbox": [
+                  198.0,
+                  202.0,
+                  242.0,
+                  258.0
+                ],
+                "in_shelf_zone": false
+              },
+              {
+                "sku_id": "SKU-011",
+                "meta_category": "chocolate",
+                "track_id": 214,
+                "bbox": [
+                  500.0,
+                  94.0,
+                  544.0,
+                  150.0
+                ],
+                "in_shelf_zone": true
+              }
+            ]
+          },
+          {
+            "frame_idx": 34,
+            "raw_action": "touch",
+            "confidence": 0.87,
+            "customers": [
+              {
+                "customer_id": "CUST-001",
+                "track_id": 101,
+                "bbox": [
+                  175.0,
+                  240.0,
+                  265.0,
+                  380.0
+                ],
+                "hand_point": [
+                  220.0,
+                  265.0
+                ]
+              },
+              {
+                "customer_id": "CUST-002",
+                "track_id": 102,
+                "bbox": [
+                  475.0,
+                  215.0,
+                  565.0,
+                  355.0
+                ],
+                "hand_point": [
+                  522.0,
+                  134.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-011",
+                "meta_category": "chocolate",
+                "track_id": 214,
+                "bbox": [
+                  500.0,
+                  94.0,
+                  544.0,
+                  150.0
+                ],
+                "in_shelf_zone": true
+              }
+            ]
+          },
+          {
+            "frame_idx": 35,
+            "raw_action": "touch",
+            "confidence": 0.9,
+            "customers": [
+              {
+                "customer_id": "CUST-001",
+                "track_id": 101,
+                "bbox": [
+                  175.0,
+                  240.0,
+                  265.0,
+                  380.0
+                ],
+                "hand_point": [
+                  220.0,
+                  265.0
+                ]
+              },
+              {
+                "customer_id": "CUST-002",
+                "track_id": 102,
+                "bbox": [
+                  475.0,
+                  215.0,
+                  565.0,
+                  355.0
+                ],
+                "hand_point": [
+                  522.0,
+                  134.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-011",
+                "meta_category": "chocolate",
+                "track_id": 214,
+                "bbox": [
+                  500.0,
+                  94.0,
+                  544.0,
+                  150.0
+                ],
+                "in_shelf_zone": true
+              }
+            ]
+          },
+          {
+            "frame_idx": 36,
+            "raw_action": "touch",
+            "confidence": 0.88,
+            "customers": [
+              {
+                "customer_id": "CUST-001",
+                "track_id": 101,
+                "bbox": [
+                  175.0,
+                  240.0,
+                  265.0,
+                  380.0
+                ],
+                "hand_point": [
+                  220.0,
+                  265.0
+                ]
+              },
+              {
+                "customer_id": "CUST-002",
+                "track_id": 102,
+                "bbox": [
+                  475.0,
+                  215.0,
+                  565.0,
+                  355.0
+                ],
+                "hand_point": [
+                  522.0,
+                  134.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-011",
+                "meta_category": "chocolate",
+                "track_id": 214,
+                "bbox": [
+                  500.0,
+                  94.0,
+                  544.0,
+                  150.0
+                ],
+                "in_shelf_zone": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "scenario_id": 6,
+        "code": "scenario_6_occlusion_noise",
+        "title": "Skenario 6: Stress Test Oklusi, Noise Deteksi & Gerakan Cepat",
+        "description": "Pelanggan CUST-005 menghadapi frame glitch 1-frame, deteksi ber-confidence rendah (<0.60), pengambilan Sarden Kaleng (SKU-010) yang langsung teroklusi di dalam tas, serta pengambilan cepat Kecap Manis (SKU-014) dengan frame trailing.",
+        "expected_behavior": "Noise & frame cooldown tersaring, produk teroklusi terdeteksi lewat persistensi menghilang dari rak -> 2 SKU valid (Rp 33.500), 0 false additions.",
+        "shelf_roi": [
+          40.0,
+          40.0,
+          600.0,
+          200.0
+        ],
+        "sessions": [
+          {
+            "customer_id": "CUST-005",
+            "customer_name": "Reza Mahendra",
+            "track_id": 105,
+            "session_id": "SES-20261225204309-D99D",
+            "cart": {
+              "SKU-010": 1,
+              "SKU-014": 1
+            },
+            "total_amount_idr": 33500,
+            "total_items": 2
+          }
+        ],
+        "ground_truth_events": [
+          {
+            "customer_id": "CUST-005",
+            "sku_id": "SKU-010",
+            "action": "take"
+          },
+          {
+            "customer_id": "CUST-005",
+            "sku_id": "SKU-014",
+            "action": "take"
+          }
+        ],
+        "decisions": [
+          {
+            "frame_idx": 1,
+            "session_id": "SES-20261225204309-D99D",
+            "customer_id": "CUST-005",
+            "customer_track_id": 105,
+            "product_track_id": 217,
+            "sku_id": "SKU-017",
+            "raw_action": "take",
+            "confidence": 0.88,
+            "confirmed_action": "pending_temporal",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "Menunggu stabilitas temporal 'TAKE' (1/3 frame).",
+            "association": {
+              "associated": true,
+              "customer_track_id": 105,
+              "customer_id": "CUST-005",
+              "session_id": "SES-20261225204309-D99D",
+              "product_track_id": 217,
+              "sku_id": "SKU-017",
+              "meta_category": "stationery",
+              "distance_px": 23.08679276123039,
+              "iou": 0.0,
+              "score": 1.1057075452423102,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-005 (jarak=23.1px, IoU=0.00)."
+            }
+          },
+          {
+            "frame_idx": 4,
+            "session_id": "SES-20261225204309-D99D",
+            "customer_id": "CUST-005",
+            "customer_track_id": 105,
+            "product_track_id": 217,
+            "sku_id": "SKU-017",
+            "raw_action": "take",
+            "confidence": 0.44,
+            "confirmed_action": "rejected_low_confidence",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "Confidence 0.44 < ambang batas 0.60; diabaikan sebagai noise.",
+            "association": {
+              "associated": true,
+              "customer_track_id": 105,
+              "customer_id": "CUST-005",
+              "session_id": "SES-20261225204309-D99D",
+              "product_track_id": 217,
+              "sku_id": "SKU-017",
+              "meta_category": "stationery",
+              "distance_px": 21.095023109728988,
+              "iou": 0.0,
+              "score": 1.1181561055641938,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-005 (jarak=21.1px, IoU=0.00)."
+            }
+          },
+          {
+            "frame_idx": 5,
+            "session_id": "SES-20261225204309-D99D",
+            "customer_id": "CUST-005",
+            "customer_track_id": 105,
+            "product_track_id": 217,
+            "sku_id": "SKU-017",
+            "raw_action": "take",
+            "confidence": 0.49,
+            "confirmed_action": "rejected_low_confidence",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "Confidence 0.49 < ambang batas 0.60; diabaikan sebagai noise.",
+            "association": {
+              "associated": true,
+              "customer_track_id": 105,
+              "customer_id": "CUST-005",
+              "session_id": "SES-20261225204309-D99D",
+              "product_track_id": 217,
+              "sku_id": "SKU-017",
+              "meta_category": "stationery",
+              "distance_px": 21.095023109728988,
+              "iou": 0.0,
+              "score": 1.1181561055641938,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-005 (jarak=21.1px, IoU=0.00)."
+            }
+          },
+          {
+            "frame_idx": 6,
+            "session_id": "SES-20261225204309-D99D",
+            "customer_id": "CUST-005",
+            "customer_track_id": 105,
+            "product_track_id": 217,
+            "sku_id": "SKU-017",
+            "raw_action": "take",
+            "confidence": 0.41,
+            "confirmed_action": "rejected_low_confidence",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "Confidence 0.41 < ambang batas 0.60; diabaikan sebagai noise.",
+            "association": {
+              "associated": true,
+              "customer_track_id": 105,
+              "customer_id": "CUST-005",
+              "session_id": "SES-20261225204309-D99D",
+              "product_track_id": 217,
+              "sku_id": "SKU-017",
+              "meta_category": "stationery",
+              "distance_px": 21.095023109728988,
+              "iou": 0.0,
+              "score": 1.1181561055641938,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-005 (jarak=21.1px, IoU=0.00)."
+            }
+          },
+          {
+            "frame_idx": 15,
+            "session_id": "SES-20261225204309-D99D",
+            "customer_id": "CUST-005",
+            "customer_track_id": 105,
+            "product_track_id": 215,
+            "sku_id": "SKU-010",
+            "raw_action": "no_action",
+            "confidence": 0.9,
+            "confirmed_action": "ignored_no_action",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "Tidak ada interaksi pelanggan-produk pada frame ini.",
+            "association": {
+              "associated": true,
+              "customer_track_id": 105,
+              "customer_id": "CUST-005",
+              "session_id": "SES-20261225204309-D99D",
+              "product_track_id": 215,
+              "sku_id": "SKU-010",
+              "meta_category": "canned_food",
+              "distance_px": 45.0,
+              "iou": 0.0,
+              "score": 0.71875,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-005 (jarak=45.0px, IoU=0.00)."
+            }
+          },
+          {
+            "frame_idx": 16,
+            "session_id": "SES-20261225204309-D99D",
+            "customer_id": "CUST-005",
+            "customer_track_id": 105,
+            "product_track_id": 215,
+            "sku_id": "SKU-010",
+            "raw_action": "no_action",
+            "confidence": 0.9,
+            "confirmed_action": "ignored_no_action",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "Tidak ada interaksi pelanggan-produk pada frame ini.",
+            "association": {
+              "associated": true,
+              "customer_track_id": 105,
+              "customer_id": "CUST-005",
+              "session_id": "SES-20261225204309-D99D",
+              "product_track_id": 215,
+              "sku_id": "SKU-010",
+              "meta_category": "canned_food",
+              "distance_px": 45.0,
+              "iou": 0.0,
+              "score": 0.71875,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-005 (jarak=45.0px, IoU=0.00)."
+            }
+          },
+          {
+            "frame_idx": 17,
+            "session_id": "SES-20261225204309-D99D",
+            "customer_id": "CUST-005",
+            "customer_track_id": 105,
+            "product_track_id": 215,
+            "sku_id": "SKU-010",
+            "raw_action": "take",
+            "confidence": 0.83,
+            "confirmed_action": "pending_temporal",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "Menunggu stabilitas temporal 'TAKE' (1/3 frame).",
+            "association": {
+              "associated": true,
+              "customer_track_id": 105,
+              "customer_id": "CUST-005",
+              "session_id": "SES-20261225204309-D99D",
+              "product_track_id": 215,
+              "sku_id": "SKU-010",
+              "meta_category": "canned_food",
+              "distance_px": 0.0,
+              "iou": 0.0,
+              "score": 1.0,
+              "ambiguous": false,
+              "reason": "Asosiasi langsung berbasis sesi aktif & ID produk."
+            }
+          },
+          {
+            "frame_idx": 18,
+            "session_id": "SES-20261225204309-D99D",
+            "customer_id": "CUST-005",
+            "customer_track_id": 105,
+            "product_track_id": 215,
+            "sku_id": "SKU-010",
+            "raw_action": "take",
+            "confidence": 0.87,
+            "confirmed_action": "pending_temporal",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "Menunggu stabilitas temporal 'TAKE' (2/3 frame).",
+            "association": {
+              "associated": true,
+              "customer_track_id": 105,
+              "customer_id": "CUST-005",
+              "session_id": "SES-20261225204309-D99D",
+              "product_track_id": 215,
+              "sku_id": "SKU-010",
+              "meta_category": "canned_food",
+              "distance_px": 0.0,
+              "iou": 0.0,
+              "score": 1.0,
+              "ambiguous": false,
+              "reason": "Asosiasi langsung berbasis sesi aktif & ID produk."
+            }
+          },
+          {
+            "frame_idx": 19,
+            "session_id": "SES-20261225204309-D99D",
+            "customer_id": "CUST-005",
+            "customer_track_id": 105,
+            "product_track_id": 215,
+            "sku_id": "SKU-010",
+            "raw_action": "take",
+            "confidence": 0.87,
+            "confirmed_action": "confirmed_take",
+            "cart_modified": true,
+            "cart_delta": 1,
+            "reason": "TAKE terkonfirmasi (3 frame, conf=0.87; produk menghilang dari rak selama 3 frame (diambil/masuk tas)) -> +1 SKU-010 ke keranjang virtual.",
+            "association": {
+              "associated": true,
+              "customer_track_id": 105,
+              "customer_id": "CUST-005",
+              "session_id": "SES-20261225204309-D99D",
+              "product_track_id": 215,
+              "sku_id": "SKU-010",
+              "meta_category": "canned_food",
+              "distance_px": 0.0,
+              "iou": 0.0,
+              "score": 1.0,
+              "ambiguous": false,
+              "reason": "Asosiasi langsung berbasis sesi aktif & ID produk."
+            }
+          },
+          {
+            "frame_idx": 32,
+            "session_id": "SES-20261225204309-D99D",
+            "customer_id": "CUST-005",
+            "customer_track_id": 105,
+            "product_track_id": 216,
+            "sku_id": "SKU-014",
+            "raw_action": "take",
+            "confidence": 0.84,
+            "confirmed_action": "pending_temporal",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "Menunggu stabilitas temporal 'TAKE' (1/3 frame).",
+            "association": {
+              "associated": true,
+              "customer_track_id": 105,
+              "customer_id": "CUST-005",
+              "session_id": "SES-20261225204309-D99D",
+              "product_track_id": 216,
+              "sku_id": "SKU-014",
+              "meta_category": "seasoner",
+              "distance_px": 14.0,
+              "iou": 0.0,
+              "score": 1.1625,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-005 (jarak=14.0px, IoU=0.00)."
+            }
+          },
+          {
+            "frame_idx": 33,
+            "session_id": "SES-20261225204309-D99D",
+            "customer_id": "CUST-005",
+            "customer_track_id": 105,
+            "product_track_id": 216,
+            "sku_id": "SKU-014",
+            "raw_action": "take",
+            "confidence": 0.88,
+            "confirmed_action": "pending_temporal",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "Menunggu stabilitas temporal 'TAKE' (2/3 frame).",
+            "association": {
+              "associated": true,
+              "customer_track_id": 105,
+              "customer_id": "CUST-005",
+              "session_id": "SES-20261225204309-D99D",
+              "product_track_id": 216,
+              "sku_id": "SKU-014",
+              "meta_category": "seasoner",
+              "distance_px": 5.0,
+              "iou": 0.0,
+              "score": 1.21875,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-005 (jarak=5.0px, IoU=0.00)."
+            }
+          },
+          {
+            "frame_idx": 34,
+            "session_id": "SES-20261225204309-D99D",
+            "customer_id": "CUST-005",
+            "customer_track_id": 105,
+            "product_track_id": 216,
+            "sku_id": "SKU-014",
+            "raw_action": "take",
+            "confidence": 0.88,
+            "confirmed_action": "confirmed_take",
+            "cart_modified": true,
+            "cart_delta": 1,
+            "reason": "TAKE terkonfirmasi (3 frame, conf=0.88; produk keluar dari zona rak (in_shelf_zone=False)) -> +1 SKU-014 ke keranjang virtual.",
+            "association": {
+              "associated": true,
+              "customer_track_id": 105,
+              "customer_id": "CUST-005",
+              "session_id": "SES-20261225204309-D99D",
+              "product_track_id": 216,
+              "sku_id": "SKU-014",
+              "meta_category": "seasoner",
+              "distance_px": 4.0,
+              "iou": 0.132291040288635,
+              "score": 1.3109891761876127,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-005 (jarak=4.0px, IoU=0.13)."
+            }
+          },
+          {
+            "frame_idx": 35,
+            "session_id": "SES-20261225204309-D99D",
+            "customer_id": "CUST-005",
+            "customer_track_id": 105,
+            "product_track_id": 216,
+            "sku_id": "SKU-014",
+            "raw_action": "take",
+            "confidence": 0.9,
+            "confirmed_action": "rejected_cooldown",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "Dalam masa cooldown (1/10 frame) untuk mencegah pencatatan ganda.",
+            "association": {
+              "associated": true,
+              "customer_track_id": 105,
+              "customer_id": "CUST-005",
+              "session_id": "SES-20261225204309-D99D",
+              "product_track_id": 216,
+              "sku_id": "SKU-014",
+              "meta_category": "seasoner",
+              "distance_px": 3.0,
+              "iou": 0.19555555555555557,
+              "score": 1.3583611111111111,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-005 (jarak=3.0px, IoU=0.20)."
+            }
+          },
+          {
+            "frame_idx": 36,
+            "session_id": "SES-20261225204309-D99D",
+            "customer_id": "CUST-005",
+            "customer_track_id": 105,
+            "product_track_id": 216,
+            "sku_id": "SKU-014",
+            "raw_action": "take",
+            "confidence": 0.87,
+            "confirmed_action": "rejected_cooldown",
+            "cart_modified": false,
+            "cart_delta": 0,
+            "reason": "Dalam masa cooldown (2/10 frame) untuk mencegah pencatatan ganda.",
+            "association": {
+              "associated": true,
+              "customer_track_id": 105,
+              "customer_id": "CUST-005",
+              "session_id": "SES-20261225204309-D99D",
+              "product_track_id": 216,
+              "sku_id": "SKU-014",
+              "meta_category": "seasoner",
+              "distance_px": 2.0,
+              "iou": 0.19555555555555557,
+              "score": 1.3646111111111112,
+              "ambiguous": false,
+              "reason": "Terhubung ke CUST-005 (jarak=2.0px, IoU=0.20)."
+            }
+          }
+        ],
+        "receipts": [
+          {
+            "receipt_id": "RCPT-SES-20261225204309-D99D",
+            "store_name": "Cashierless Supermarket (Simulasi Amazon Go)",
+            "session_id": "SES-20261225204309-D99D",
+            "customer_id": "CUST-005",
+            "customer_name": "Reza Mahendra",
+            "status": "completed",
+            "already_completed": false,
+            "started_at": "2026-12-25T20:43:09+00:00",
+            "ended_at": "2026-12-25T20:43:09+00:00",
+            "duration_seconds": 0,
+            "items": [
+              {
+                "sku_id": "SKU-010",
+                "name": "Sarden Saus Tomat Kaleng 155g",
+                "meta_category": "canned_food",
+                "quantity": 1,
+                "unit_price_idr": 16500,
+                "unit_price_formatted": "Rp 16.500",
+                "subtotal_idr": 16500,
+                "subtotal_formatted": "Rp 16.500"
+              },
+              {
+                "sku_id": "SKU-014",
+                "name": "Kecap Manis Botol 275ml",
+                "meta_category": "seasoner",
+                "quantity": 1,
+                "unit_price_idr": 17000,
+                "unit_price_formatted": "Rp 17.000",
+                "subtotal_idr": 17000,
+                "subtotal_formatted": "Rp 17.000"
+              }
+            ],
+            "total_unique_skus": 2,
+            "total_items": 2,
+            "total_amount_idr": 33500,
+            "total_amount_formatted": "Rp 33.500",
+            "currency": "IDR",
+            "payment_method": "Auto-Debit Akun Pelanggan (Just Walk Out)",
+            "event_summary": {
+              "pending_temporal": 5,
+              "rejected_low_confidence": 3,
+              "confirmed_take": 2,
+              "rejected_cooldown": 2
+            }
+          }
+        ],
+        "metrics": {
+          "item_accuracy": 1.0,
+          "exact_cart_match": true,
+          "false_additions": 0,
+          "false_removals": 0,
+          "missed_additions": 0,
+          "missed_removals": 0,
+          "association_success_rate": 1.0,
+          "expected_cart": {
+            "CUST-005": {
+              "SKU-010": 1,
+              "SKU-014": 1
+            }
+          },
+          "predicted_cart": {
+            "CUST-005": {
+              "SKU-010": 1,
+              "SKU-014": 1
+            }
+          },
+          "total_gt_events": 2,
+          "total_confirmed_takes": 2,
+          "total_confirmed_puts": 0,
+          "total_ignored_touches": 0,
+          "total_rejected_events": 5
+        },
+        "frames": [
+          {
+            "frame_idx": 1,
+            "raw_action": "take",
+            "confidence": 0.88,
+            "customers": [
+              {
+                "customer_id": "CUST-005",
+                "track_id": 105,
+                "bbox": [
+                  85.0,
+                  210.0,
+                  175.0,
+                  350.0
+                ],
+                "hand_point": [
+                  132.0,
+                  145.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-017",
+                "meta_category": "stationery",
+                "track_id": 217,
+                "bbox": [
+                  108.0,
+                  94.0,
+                  152.0,
+                  150.0
+                ],
+                "in_shelf_zone": true
+              }
+            ]
+          },
+          {
+            "frame_idx": 4,
+            "raw_action": "take",
+            "confidence": 0.44,
+            "customers": [
+              {
+                "customer_id": "CUST-005",
+                "track_id": 105,
+                "bbox": [
+                  85.0,
+                  210.0,
+                  175.0,
+                  350.0
+                ],
+                "hand_point": [
+                  132.0,
+                  145.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-017",
+                "meta_category": "stationery",
+                "track_id": 217,
+                "bbox": [
+                  108.0,
+                  96.0,
+                  152.0,
+                  152.0
+                ],
+                "in_shelf_zone": true
+              }
+            ]
+          },
+          {
+            "frame_idx": 5,
+            "raw_action": "take",
+            "confidence": 0.49,
+            "customers": [
+              {
+                "customer_id": "CUST-005",
+                "track_id": 105,
+                "bbox": [
+                  85.0,
+                  210.0,
+                  175.0,
+                  350.0
+                ],
+                "hand_point": [
+                  132.0,
+                  145.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-017",
+                "meta_category": "stationery",
+                "track_id": 217,
+                "bbox": [
+                  108.0,
+                  96.0,
+                  152.0,
+                  152.0
+                ],
+                "in_shelf_zone": true
+              }
+            ]
+          },
+          {
+            "frame_idx": 6,
+            "raw_action": "take",
+            "confidence": 0.41,
+            "customers": [
+              {
+                "customer_id": "CUST-005",
+                "track_id": 105,
+                "bbox": [
+                  85.0,
+                  210.0,
+                  175.0,
+                  350.0
+                ],
+                "hand_point": [
+                  132.0,
+                  145.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-017",
+                "meta_category": "stationery",
+                "track_id": 217,
+                "bbox": [
+                  108.0,
+                  96.0,
+                  152.0,
+                  152.0
+                ],
+                "in_shelf_zone": true
+              }
+            ]
+          },
+          {
+            "frame_idx": 15,
+            "raw_action": "no_action",
+            "confidence": 0.9,
+            "customers": [
+              {
+                "customer_id": "CUST-005",
+                "track_id": 105,
+                "bbox": [
+                  235.0,
+                  220.0,
+                  325.0,
+                  360.0
+                ],
+                "hand_point": [
+                  280.0,
+                  170.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-010",
+                "meta_category": "canned_food",
+                "track_id": 215,
+                "bbox": [
+                  258.0,
+                  97.0,
+                  302.0,
+                  153.0
+                ],
+                "in_shelf_zone": true
+              }
+            ]
+          },
+          {
+            "frame_idx": 16,
+            "raw_action": "no_action",
+            "confidence": 0.9,
+            "customers": [
+              {
+                "customer_id": "CUST-005",
+                "track_id": 105,
+                "bbox": [
+                  235.0,
+                  220.0,
+                  325.0,
+                  360.0
+                ],
+                "hand_point": [
+                  280.0,
+                  170.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-010",
+                "meta_category": "canned_food",
+                "track_id": 215,
+                "bbox": [
+                  258.0,
+                  97.0,
+                  302.0,
+                  153.0
+                ],
+                "in_shelf_zone": true
+              }
+            ]
+          },
+          {
+            "frame_idx": 17,
+            "raw_action": "take",
+            "confidence": 0.83,
+            "customers": [
+              {
+                "customer_id": "CUST-005",
+                "track_id": 105,
+                "bbox": [
+                  235.0,
+                  215.0,
+                  325.0,
+                  355.0
+                ],
+                "hand_point": [
+                  280.0,
+                  200.0
+                ]
+              }
+            ],
+            "products": []
+          },
+          {
+            "frame_idx": 18,
+            "raw_action": "take",
+            "confidence": 0.87,
+            "customers": [
+              {
+                "customer_id": "CUST-005",
+                "track_id": 105,
+                "bbox": [
+                  235.0,
+                  215.0,
+                  325.0,
+                  355.0
+                ],
+                "hand_point": [
+                  280.0,
+                  200.0
+                ]
+              }
+            ],
+            "products": []
+          },
+          {
+            "frame_idx": 19,
+            "raw_action": "take",
+            "confidence": 0.91,
+            "customers": [
+              {
+                "customer_id": "CUST-005",
+                "track_id": 105,
+                "bbox": [
+                  235.0,
+                  215.0,
+                  325.0,
+                  355.0
+                ],
+                "hand_point": [
+                  280.0,
+                  200.0
+                ]
+              }
+            ],
+            "products": []
+          },
+          {
+            "frame_idx": 32,
+            "raw_action": "take",
+            "confidence": 0.84,
+            "customers": [
+              {
+                "customer_id": "CUST-005",
+                "track_id": 105,
+                "bbox": [
+                  410.0,
+                  220.0,
+                  500.0,
+                  360.0
+                ],
+                "hand_point": [
+                  455.0,
+                  140.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-014",
+                "meta_category": "seasoner",
+                "track_id": 216,
+                "bbox": [
+                  433.0,
+                  98.0,
+                  477.0,
+                  154.0
+                ],
+                "in_shelf_zone": true
+              }
+            ]
+          },
+          {
+            "frame_idx": 33,
+            "raw_action": "take",
+            "confidence": 0.88,
+            "customers": [
+              {
+                "customer_id": "CUST-005",
+                "track_id": 105,
+                "bbox": [
+                  410.0,
+                  220.0,
+                  500.0,
+                  360.0
+                ],
+                "hand_point": [
+                  455.0,
+                  180.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-014",
+                "meta_category": "seasoner",
+                "track_id": 216,
+                "bbox": [
+                  433.0,
+                  147.0,
+                  477.0,
+                  203.0
+                ],
+                "in_shelf_zone": true
+              }
+            ]
+          },
+          {
+            "frame_idx": 34,
+            "raw_action": "take",
+            "confidence": 0.92,
+            "customers": [
+              {
+                "customer_id": "CUST-005",
+                "track_id": 105,
+                "bbox": [
+                  410.0,
+                  220.0,
+                  500.0,
+                  360.0
+                ],
+                "hand_point": [
+                  455.0,
+                  236.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-014",
+                "meta_category": "seasoner",
+                "track_id": 216,
+                "bbox": [
+                  433.0,
+                  204.0,
+                  477.0,
+                  260.0
+                ],
+                "in_shelf_zone": false
+              }
+            ]
+          },
+          {
+            "frame_idx": 35,
+            "raw_action": "take",
+            "confidence": 0.9,
+            "customers": [
+              {
+                "customer_id": "CUST-005",
+                "track_id": 105,
+                "bbox": [
+                  410.0,
+                  220.0,
+                  500.0,
+                  360.0
+                ],
+                "hand_point": [
+                  455.0,
+                  258.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-014",
+                "meta_category": "seasoner",
+                "track_id": 216,
+                "bbox": [
+                  433.0,
+                  227.0,
+                  477.0,
+                  283.0
+                ],
+                "in_shelf_zone": false
+              }
+            ]
+          },
+          {
+            "frame_idx": 36,
+            "raw_action": "take",
+            "confidence": 0.87,
+            "customers": [
+              {
+                "customer_id": "CUST-005",
+                "track_id": 105,
+                "bbox": [
+                  410.0,
+                  220.0,
+                  500.0,
+                  360.0
+                ],
+                "hand_point": [
+                  455.0,
+                  270.0
+                ]
+              }
+            ],
+            "products": [
+              {
+                "sku_id": "SKU-014",
+                "meta_category": "seasoner",
+                "track_id": 216,
+                "bbox": [
+                  433.0,
+                  240.0,
+                  477.0,
+                  296.0
+                ],
+                "in_shelf_zone": false
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "model_in_the_loop_integration": {
+    "status": "completed",
+    "num_real_clips_evaluated": 21,
+    "qr_roundtrip_verified": true,
+    "model_predictions_sample": [
+      {
+        "event_uid": "test_002068_ev0",
+        "true_action": "take",
+        "pred_action": "take",
+        "confidence": 0.9544,
+        "probs": {
+          "take": 0.9544,
+          "put": 0.0349,
+          "touch": 0.0106
+        }
+      },
+      {
+        "event_uid": "test_002091_ev0",
+        "true_action": "take",
+        "pred_action": "take",
+        "confidence": 0.9786,
+        "probs": {
+          "take": 0.9786,
+          "put": 0.0108,
+          "touch": 0.0106
+        }
+      },
+      {
+        "event_uid": "test_000939_ev0",
+        "true_action": "take",
+        "pred_action": "take",
+        "confidence": 0.8274,
+        "probs": {
+          "take": 0.8274,
+          "put": 0.1653,
+          "touch": 0.0072
+        }
+      },
+      {
+        "event_uid": "test_000963_ev0",
+        "true_action": "take",
+        "pred_action": "take",
+        "confidence": 0.9203,
+        "probs": {
+          "take": 0.9203,
+          "put": 0.0727,
+          "touch": 0.007
+        }
+      },
+      {
+        "event_uid": "validation_000040_ev0",
+        "true_action": "take",
+        "pred_action": "take",
+        "confidence": 0.958,
+        "probs": {
+          "take": 0.958,
+          "put": 0.0363,
+          "touch": 0.0057
+        }
+      },
+      {
+        "event_uid": "test_000794_ev0",
+        "true_action": "take",
+        "pred_action": "take",
+        "confidence": 0.8656,
+        "probs": {
+          "take": 0.8656,
+          "put": 0.1177,
+          "touch": 0.0168
+        }
+      },
+      {
+        "event_uid": "test_002434_ev0",
+        "true_action": "take",
+        "pred_action": "take",
+        "confidence": 0.9294,
+        "probs": {
+          "take": 0.9294,
+          "put": 0.0435,
+          "touch": 0.0271
+        }
+      },
+      {
+        "event_uid": "test_002306_ev0",
+        "true_action": "take",
+        "pred_action": "take",
+        "confidence": 0.9602,
+        "probs": {
+          "take": 0.9602,
+          "put": 0.0347,
+          "touch": 0.0051
+        }
+      },
+      {
+        "event_uid": "test_001926_ev0",
+        "true_action": "take",
+        "pred_action": "take",
+        "confidence": 0.9494,
+        "probs": {
+          "take": 0.9494,
+          "put": 0.0418,
+          "touch": 0.0088
+        }
+      },
+      {
+        "event_uid": "validation_000018_ev0",
+        "true_action": "take",
+        "pred_action": "take",
+        "confidence": 0.9803,
+        "probs": {
+          "take": 0.9803,
+          "put": 0.0083,
+          "touch": 0.0114
+        }
+      }
+    ],
+    "metrics": {
+      "item_accuracy": 0.75,
+      "exact_cart_match": false,
+      "false_additions": 0,
+      "false_removals": 0,
+      "missed_additions": 0,
+      "missed_removals": 2,
+      "association_success_rate": 0.7619,
+      "expected_cart": {
+        "CUST-001": {
+          "SKU-006": 3,
+          "SKU-007": 2,
+          "SKU-011": 1
+        }
+      },
+      "predicted_cart": {
+        "CUST-001": {
+          "SKU-006": 3,
+          "SKU-007": 3,
+          "SKU-011": 2
+        }
+      },
+      "total_gt_events": 21,
+      "total_confirmed_takes": 12,
+      "total_confirmed_puts": 4,
+      "total_ignored_touches": 0,
+      "total_rejected_events": 25
+    },
+    "receipt": {
+      "receipt_id": "RCPT-SES-20261225204316-75BA",
+      "store_name": "Cashierless Supermarket (Simulasi Amazon Go)",
+      "session_id": "SES-20261225204316-75BA",
+      "customer_id": "CUST-001",
+      "customer_name": "Budi Santoso",
+      "status": "completed",
+      "already_completed": false,
+      "started_at": "2026-12-25T20:43:16+00:00",
+      "ended_at": "2026-12-25T20:43:16+00:00",
+      "duration_seconds": 0,
+      "items": [
+        {
+          "sku_id": "SKU-006",
+          "name": "Biskuit Wafer Krim Vanila 140g",
+          "meta_category": "dessert",
+          "quantity": 3,
+          "unit_price_idr": 11000,
+          "unit_price_formatted": "Rp 11.000",
+          "subtotal_idr": 33000,
+          "subtotal_formatted": "Rp 33.000"
+        },
+        {
+          "sku_id": "SKU-007",
+          "name": "Teh Botol Melati Dingin 450ml",
+          "meta_category": "drink",
+          "quantity": 3,
+          "unit_price_idr": 6500,
+          "unit_price_formatted": "Rp 6.500",
+          "subtotal_idr": 19500,
+          "subtotal_formatted": "Rp 19.500"
+        },
+        {
+          "sku_id": "SKU-011",
+          "name": "SilverQueen Cokelat Kacang Mete 58g",
+          "meta_category": "chocolate",
+          "quantity": 2,
+          "unit_price_idr": 18500,
+          "unit_price_formatted": "Rp 18.500",
+          "subtotal_idr": 37000,
+          "subtotal_formatted": "Rp 37.000"
+        }
+      ],
+      "total_unique_skus": 3,
+      "total_items": 8,
+      "total_amount_idr": 89500,
+      "total_amount_formatted": "Rp 89.500",
+      "currency": "IDR",
+      "payment_method": "Auto-Debit Akun Pelanggan (Just Walk Out)",
+      "event_summary": {
+        "pending_temporal": 43,
+        "confirmed_take": 12,
+        "rejected_cooldown": 16,
+        "confirmed_put": 4,
+        "rejected_no_spatial_evidence": 8,
+        "rejected_not_in_cart": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "full_video": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\outputs\\simulation\\cashierless_full_workflow_demo.webm",
+  "total_frames": 260,
+  "fps": 10.0,
+  "duration_sec": 26.0,
+  "clips_used": {
+    "walking": {
+      "clip_dir": "000007",
+      "video": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\outputs\\simulation\\story_scenes\\scene2_walking.webm"
+    },
+    "tracking": {
+      "video": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\outputs\\simulation\\story_scenes\\scene3_yolo_tracking.webm"
+    },
+    "take_1": {
+      "clip_dir": "000001",
+      "pred": {
+        "predicted_action": "take",
+        "confidence": 0.9124,
+        "probabilities": {
+          "take": 0.9124,
+          "put": 0.0797,
+          "touch": 0.0079
+        },
+        "ground_truth": "take",
+        "used_dual_view": true,
+        "used_pose": true,
+        "interaction_xy_rank0": [
+          0.38900037759402073,
+          0.255294043236361
+        ],
+        "temporal_window": [
+          0.46875,
+          0.6875
+        ]
+      },
+      "video": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\outputs\\simulation\\story_scenes\\scene4_take1.webm"
+    },
+    "take_2": {
+      "clip_dir": "000003",
+      "pred": {
+        "predicted_action": "take",
+        "confidence": 0.9259,
+        "probabilities": {
+          "take": 0.9259,
+          "put": 0.0705,
+          "touch": 0.0035
+        },
+        "ground_truth": "take",
+        "used_dual_view": true,
+        "used_pose": true,
+        "interaction_xy_rank0": [
+          0.6578958856790085,
+          0.2707746181625738
+        ],
+        "temporal_window": [
+          0.1875,
+          0.4375
+        ]
+      },
+      "video": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\outputs\\simulation\\story_scenes\\scene5_take2.webm"
+    },
+    "touch": {
+      "clip_dir": "000550",
+      "pred": {
+        "predicted_action": "put",
+        "confidence": 0.9779,
+        "probabilities": {
+          "take": 0.0117,
+          "put": 0.9779,
+          "touch": 0.0104
+        },
+        "ground_truth": "put",
+        "used_dual_view": true,
+        "used_pose": true,
+        "interaction_xy_rank0": [
+          0.34130274825113716,
+          0.39117092530385533
+        ],
+        "temporal_window": [
+          0.0,
+          0.15625
+        ]
+      },
+      "video": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\outputs\\simulation\\story_scenes\\scene6_touch.webm"
+    },
+    "put": {
+      "clip_dir": "000095",
+      "pred": {
+        "predicted_action": "put",
+        "confidence": 0.9805,
+        "probabilities": {
+          "take": 0.0081,
+          "put": 0.9805,
+          "touch": 0.0113
+        },
+        "ground_truth": "put",
+        "used_dual_view": true,
+        "used_pose": true,
+        "interaction_xy_rank0": [
+          0.45887774544727966,
+          0.6270033858310544
+        ],
+        "temporal_window": [
+          0.125,
+          0.6875
+        ]
+      },
+      "video": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\outputs\\simulation\\story_scenes\\scene7_put.webm"
+    },
+    "qr": {
+      "video": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\outputs\\simulation\\story_scenes\\scene1_qr_checkin.webm",
+      "payload": "CUSTOMER:CUST-001:TK01-8F3A9C21"
+    },
+    "checkout": {
+      "video": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\outputs\\simulation\\story_scenes\\scene8_checkout.webm"
+    }
+  }
+}

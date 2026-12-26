@@ -1,0 +1,44 @@
+{
+  "dataset": "RetailAction (Standard AI / Standard Cognition)",
+  "license": "Standard.AI Dataset License Agreement (Copyright \u00a9 Standard Corp.)",
+  "total_scanned_clips": 3778,
+  "no_action_clips": 355,
+  "all_event_counts": {
+    "take": 3624,
+    "put": 75,
+    "touch": 13
+  },
+  "all_event_percentages": {
+    "take": 97.63,
+    "put": 2.02,
+    "touch": 0.35
+  },
+  "tensor_config": {
+    "num_frames": 16,
+    "roi_size": 112,
+    "pose_feature_dim": 88,
+    "views_per_event": 2
+  },
+  "processed_split_event_counts": {
+    "train": {
+      "take": 600,
+      "put": 53,
+      "touch": 8
+    },
+    "val": {
+      "take": 150,
+      "put": 11,
+      "touch": 2
+    },
+    "test": {
+      "take": 250,
+      "put": 11,
+      "touch": 3
+    }
+  },
+  "processed_split_totals": {
+    "train": 661,
+    "val": 163,
+    "test": 264
+  }
+}

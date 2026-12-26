@@ -1,0 +1,187 @@
+{
+  "model": "yolo11s.pt",
+  "weights_path": "D:\\.vscode\\tugas\\SM5\\PCD\\UAS\\models\\rpc_yolo_best.pt",
+  "gpu": {
+    "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "total_vram_gb": 4.0,
+    "cuda_version": "12.4",
+    "torch_version": "2.6.0+cu124"
+  },
+  "training_config": {
+    "epochs": 30,
+    "imgsz": 640,
+    "batch": 8,
+    "amp_fp16": true,
+    "optimizer": "AdamW",
+    "cos_lr": true,
+    "train_duration_minutes": 59.07
+  },
+  "test_metrics": {
+    "precision": 0.9936,
+    "recall": 0.9906,
+    "f1_score": 0.9921,
+    "map50": 0.9942,
+    "map50_95": 0.9177
+  },
+  "inference_speed_gpu": {
+    "benchmarked_images": 100,
+    "total_time_s": 2.143,
+    "avg_latency_ms": 21.43,
+    "throughput_fps": 46.66
+  },
+  "per_class_test_metrics": [
+    {
+      "class_id": 0,
+      "class_name": "puffed_food",
+      "precision": 0.9963,
+      "recall": 0.9995,
+      "f1_score": 0.9979,
+      "map50": 1.0,
+      "map50_95": 0.9628
+    },
+    {
+      "class_id": 1,
+      "class_name": "dried_fruit",
+      "precision": 0.9939,
+      "recall": 0.99,
+      "f1_score": 0.9919,
+      "map50": 0.9992,
+      "map50_95": 0.9296
+    },
+    {
+      "class_id": 2,
+      "class_name": "dried_food",
+      "precision": 0.9856,
+      "recall": 0.9966,
+      "f1_score": 0.9911,
+      "map50": 0.9993,
+      "map50_95": 0.9403
+    },
+    {
+      "class_id": 3,
+      "class_name": "instant_drink",
+      "precision": 0.9904,
+      "recall": 0.9925,
+      "f1_score": 0.9914,
+      "map50": 0.99,
+      "map50_95": 0.9288
+    },
+    {
+      "class_id": 4,
+      "class_name": "instant_noodles",
+      "precision": 0.9905,
+      "recall": 0.9989,
+      "f1_score": 0.9947,
+      "map50": 0.9997,
+      "map50_95": 0.9381
+    },
+    {
+      "class_id": 5,
+      "class_name": "dessert",
+      "precision": 0.9997,
+      "recall": 0.9958,
+      "f1_score": 0.9978,
+      "map50": 0.9901,
+      "map50_95": 0.9297
+    },
+    {
+      "class_id": 6,
+      "class_name": "drink",
+      "precision": 0.9939,
+      "recall": 0.9938,
+      "f1_score": 0.9939,
+      "map50": 0.9991,
+      "map50_95": 0.9354
+    },
+    {
+      "class_id": 7,
+      "class_name": "alcohol",
+      "precision": 0.986,
+      "recall": 0.9978,
+      "f1_score": 0.9919,
+      "map50": 0.9995,
+      "map50_95": 0.934
+    },
+    {
+      "class_id": 8,
+      "class_name": "milk",
+      "precision": 0.9967,
+      "recall": 0.9845,
+      "f1_score": 0.9906,
+      "map50": 0.99,
+      "map50_95": 0.9008
+    },
+    {
+      "class_id": 9,
+      "class_name": "canned_food",
+      "precision": 0.9986,
+      "recall": 0.9872,
+      "f1_score": 0.9929,
+      "map50": 0.99,
+      "map50_95": 0.9293
+    },
+    {
+      "class_id": 10,
+      "class_name": "chocolate",
+      "precision": 0.9943,
+      "recall": 0.9862,
+      "f1_score": 0.9902,
+      "map50": 0.9897,
+      "map50_95": 0.8712
+    },
+    {
+      "class_id": 11,
+      "class_name": "gum",
+      "precision": 0.9982,
+      "recall": 0.9816,
+      "f1_score": 0.9898,
+      "map50": 0.99,
+      "map50_95": 0.8792
+    },
+    {
+      "class_id": 12,
+      "class_name": "candy",
+      "precision": 0.9939,
+      "recall": 0.9879,
+      "f1_score": 0.9909,
+      "map50": 0.9967,
+      "map50_95": 0.8959
+    },
+    {
+      "class_id": 13,
+      "class_name": "seasoner",
+      "precision": 0.9966,
+      "recall": 0.9842,
+      "f1_score": 0.9903,
+      "map50": 0.9897,
+      "map50_95": 0.9173
+    },
+    {
+      "class_id": 14,
+      "class_name": "personal_hygiene",
+      "precision": 0.9864,
+      "recall": 0.9939,
+      "f1_score": 0.9901,
+      "map50": 0.9895,
+      "map50_95": 0.9119
+    },
+    {
+      "class_id": 15,
+      "class_name": "tissue",
+      "precision": 0.9992,
+      "recall": 0.9998,
+      "f1_score": 0.9995,
+      "map50": 1.0,
+      "map50_95": 0.9406
+    },
+    {
+      "class_id": 16,
+      "class_name": "stationery",
+      "precision": 0.9912,
+      "recall": 0.9696,
+      "f1_score": 0.9803,
+      "map50": 0.9883,
+      "map50_95": 0.8552
+    }
+  ]
+}

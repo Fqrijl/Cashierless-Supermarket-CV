@@ -1,0 +1,24 @@
+# Dataset License & Attribution Notices
+
+## 1. RetailAction Dataset (Standard AI / Standard Cognition)
+This Dataset is licensed under the Standard.AI Dataset License, Copyright © Standard Corp. All Rights Reserved.
+
+- Repository: https://huggingface.co/datasets/standard-cognition/RetailAction
+- Paper: Mazzini, D., Raimondi, A., Abbate, B., Fischetti, D., & Woollard, D. M. (2025).
+  "RetailAction: Dataset for Multi-View Spatio-Temporal Localization of Human-Object Interactions in Retail."
+  Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV) Workshops (Retail Vision Workshop), pp. 2400-2408.
+- Compliance notes:
+  - Academic / non-commercial course research project (revenue = $0 USD, well below the $10,000 USD commercial threshold in Section 2).
+  - Maintained strictly in deidentified form; no re-identification attempts are performed.
+  - Raw dataset videos are excluded from GitHub redistribution via .gitignore.
+
+## 2. Retail Product Checkout (RPC) Dataset
+Licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0).
+
+- Project Page: https://rpc-dataset.github.io/
+- Hugging Face Parquet Mirror: https://huggingface.co/datasets/benjamintli/retail-product-checkout
+- Paper: Wei, X.-S., Cui, Q., Yang, L., Wang, P., & Liu, L. (2019).
+  "RPC: A Large-Scale and Fine-Grained Retail Product Checkout Dataset." arXiv preprint arXiv:1901.07249.
+- Compliance notes:
+  - Used strictly for non-commercial academic research.
+  - Raw dataset shards and images are excluded from GitHub via .gitignore.
