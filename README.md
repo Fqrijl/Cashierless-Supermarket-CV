@@ -5,6 +5,9 @@ Studi Kasus Ujian Akhir Semester (UAS) — Mata Kuliah Pengolahan Citra Digital 
 **Dosen Pengampu:** Pradita Eko Prasetyo Utomo, S.Pd., M.Cs.  
 **Program Studi Informatika — Fakultas Sains dan Teknologi — Universitas Jambi (2026)**
 
+> **Live Web Demo (Streamlit Cloud):** https://cashierless-supermarket-cv-q8pttqweqynvohc77cpgfs.streamlit.app/  
+> **Notebook Eksperimen (Google Colab):** https://colab.research.google.com/drive/1Ksk-oYX5otFmz4hDgabBP_pdc8tt8jSg
+
 ---
 
 ## Ringkasan Proyek
@@ -55,9 +58,8 @@ Proyek ini mengimplementasikan simulasi sistem **Cashierless Supermarket** (*Jus
 │   └── utils/config.py
 ├── scripts/
 │   ├── download_datasets.py
-│   ├── build_storytelling_demo_video.py
-│   ├── build_notebook.py
-│   └── build_report_pdf.py
+│   ├── inspect_datasets.py
+│   └── build_storytelling_demo_video.py
 ├── docs/literature_references.md  # 21 referensi ilmiah terverifikasi
 ├── outputs/                 # JSON metrik & grafik PNG (14 visualisasi)
 ├── NOTICE.txt               # Atribusi resmi lisensi RPC & RetailAction
@@ -96,6 +98,8 @@ Data yang **sudah diekstrak dan diproses** (siap pakai tanpa proses ekstraksi ul
   - `retailaction_extracted.zip` → ekstrak ke `data/retailaction/extracted/`
 
 ## Mode Online (Streamlit Community Cloud) vs Lokal
+
+- **Live Web Demo (Streamlit Cloud):** https://cashierless-supermarket-cv-q8pttqweqynvohc77cpgfs.streamlit.app/
 
 ### 1. Yang Langsung Jalan Penuh di Versi Online (Tanpa Setup)
 Video showcase WebM ringan (`~22 MB` total) sudah disertakan di repository agar aplikasi di **Streamlit Community Cloud** dapat memutar alur lengkap secara *online*:
@@ -141,10 +145,6 @@ python src/retailaction/train_eval_hoi.py
 
 # 6. Jalankan aplikasi web interaktif Streamlit
 streamlit run src/app/streamlit_app.py
-
-# 7. Regenerasi notebook .ipynb atau laporan PDF (opsional)
-python scripts/build_notebook.py
-python scripts/build_report_pdf.py "https://colab.research.google.com/drive/1Ksk-oYX5otFmz4hDgabBP_pdc8tt8jSg"
 ```
 
 ## Lisensi & Atribusi Dataset

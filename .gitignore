@@ -18,8 +18,11 @@ data/
 *.onnx
 !models/README.md
 
-# Local report PDF (submitted separately, not uploaded to GitHub)
+# Local report PDF & report/notebook builder scripts (not uploaded to GitHub)
 report/
+scripts/build_report_pdf.py
+scripts/build_report_docx.py
+scripts/build_notebook.py
 
 # Local SQLite runtime DB & heavy videos (keep lightweight showcase .webm videos for cloud demo)
 *.db
@@ -34,6 +37,9 @@ report/
 outputs/simulation/story_scenes/*.png
 !outputs/figures/*.png
 !outputs/figures/*.jpg
+# Exclude report-only screenshots so they don't duplicate Tab 0 inside Tab 5 gallery
+outputs/figures/demo_full_workflow_showcase.png
+outputs/figures/web_ss_tahap*.png
 
 # OS / Editor
 .DS_Store

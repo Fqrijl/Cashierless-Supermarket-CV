@@ -82,16 +82,16 @@ def generate_architecture_diagram(out_png: Path) -> None:
 
     ax.text(5.0, 9.65, "Arsitektur Sistem Simulasi Cashierless Supermarket (Konsep Amazon Go)", ha="center", va="center", fontsize=12, fontweight="bold", color="#000000")
 
-    # Top row: QR Check-in + Camera Input
-    draw_box(0.4, 8.2, 4.0, 1.0, "1. Customer Identification (QR Code)", "Check-In Sesi Pelanggan -> SQLite Session ID", fill="#EAEAEA")
-    draw_box(5.6, 8.2, 4.0, 1.0, "2. Visual Monitoring (Camera / Video)", "Video Preprocessing & Frame Buffering", fill="#EAEAEA")
+    # Top row: QR Check-in (1) -> Visual Monitoring (2)
+    draw_box(0.35, 8.2, 3.9, 1.0, "1. Customer Identification (QR Code)", "Check-In Gerbang -> SQLite Session ID", fill="#EAEAEA")
+    draw_box(5.75, 8.2, 3.9, 1.0, "2. Visual Monitoring (Camera / Video)", "Video Preprocessing & Frame Buffering", fill="#EAEAEA")
 
-    # Parallel Vision Models
-    draw_box(0.4, 6.2, 4.2, 1.3, "3A. Product Detection & Tracking", "YOLO11s (RPC 17 Meta-Kategori) +\nByteTrack / BoT-SORT (Track ID & BBox)", fill="#FFFFFF")
-    draw_box(5.4, 6.2, 4.2, 1.3, "3B. Human-Object Interaction (HOI)", "R(2+1)D-18 + BiGRU Pose Fusion (RetailAction)\nDual-View + Focal Loss -> Take / Put / Touch", fill="#FFFFFF")
+    # Parallel Vision Models (both fed by Visual Monitoring #2)
+    draw_box(1.15, 6.1, 4.05, 1.25, "3A. Product Detection & Tracking", "YOLO11s (RPC 17 Meta-Kategori) +\nByteTrack / BoT-SORT (Track ID & BBox)", fill="#FFFFFF")
+    draw_box(5.6, 6.1, 4.05, 1.25, "3B. Human-Object Interaction (HOI)", "R(2+1)D-18 + BiGRU Pose Fusion (RetailAction)\nDual-View + Focal Loss -> Take / Put / Touch", fill="#FFFFFF")
 
-    # Association & Confirmation
-    draw_box(1.5, 4.2, 7.0, 1.2, "4. Customer-Product Association & Event Confirmation Engine", "Pemetaan Tangan-Produk (Jarak & IoU) + Temporal Window + Tolak TOUCH + Verifikasi Posisi", fill="#F0F0F0")
+    # Association & Confirmation (receives 3A, 3B, and Session ID from 1)
+    draw_box(1.5, 4.15, 7.0, 1.2, "4. Customer-Product Association & Event Confirmation Engine", "Pemetaan Tangan-Produk (Jarak & IoU) + Temporal Window + Tolak TOUCH + Verifikasi Posisi", fill="#F0F0F0")
 
     # Virtual Cart & Database
     draw_box(0.4, 2.2, 4.2, 1.2, "5. Virtual Shopping Cart (SQLite)", "TAKE (+1), PUT (-1 / Hapus), TOUCH (Abaikan)\nAudit Log & Proteksi Kuantitas Negatif", fill="#FFFFFF")
@@ -100,16 +100,32 @@ def generate_architecture_diagram(out_png: Path) -> None:
     # Checkout & UI
     draw_box(1.5, 0.35, 7.0, 1.1, "7. Automatic Checkout & Antarmuka Web (Streamlit)", "Penutupan Sesi Otomatis, Struk Belanja Digital, & Dashboard Metrik Evaluasi", fill="#E5E5E5")
 
-    # Arrows
-    arrow(2.4, 8.2, 2.4, 7.55)
-    arrow(7.6, 8.2, 7.6, 7.55)
-    arrow(5.6, 8.7, 4.4, 8.7)
-    arrow(2.5, 6.2, 3.6, 5.42)
-    arrow(7.5, 6.2, 6.4, 5.42)
-    arrow(3.8, 4.2, 2.6, 3.42)
-    arrow(5.4, 2.8, 4.62, 2.8)
-    arrow(2.5, 2.2, 3.8, 1.48)
-    arrow(7.5, 2.2, 6.2, 1.48)
+    # Arrow 1 -> 2 (Customer checks in FIRST, then enters monitored store)
+    arrow(4.32, 8.7, 5.68, 8.7)
+    ax.text(5.0, 8.95, "Sesi Aktif", ha="center", va="center", fontsize=7.8, fontweight="bold", color="#111111")
+
+    # Orthogonal side-rail from 1 -> 4 (Session ID & Customer ID) without crossing 3A
+    ax.plot([0.62, 0.62], [8.14, 4.75], color="#111111", lw=1.3, linestyle="--")
+    arrow(0.62, 4.75, 1.44, 4.75)
+    ax.text(0.42, 6.45, "Session ID", ha="center", va="center", rotation=90, fontsize=7.8, fontweight="bold", color="#111111")
+
+    # Orthogonal fork from 2 -> BOTH 3A and 3B (Camera frames feed both vision models)
+    ax.plot([7.7, 7.7], [8.14, 7.75], color="#111111", lw=1.3)
+    ax.plot([3.18, 7.7], [7.75, 7.75], color="#111111", lw=1.3)
+    arrow(3.18, 7.75, 3.18, 7.41)
+    arrow(7.7, 7.75, 7.7, 7.41)
+    ax.text(5.45, 7.93, "Frame Video / Kamera", ha="center", va="center", fontsize=7.8, fontweight="bold", color="#111111")
+
+    # 3A & 3B -> 4
+    arrow(3.18, 6.04, 3.85, 5.41)
+    arrow(7.62, 6.04, 6.15, 5.41)
+
+    # 4 -> 5, 6 -> 5 (SKU & Harga), 5 & 6 -> 7
+    arrow(3.8, 4.09, 2.55, 3.46)
+    arrow(5.34, 2.8, 4.66, 2.8)
+    ax.text(5.0, 3.05, "SKU & Harga", ha="center", va="center", fontsize=7.4, color="#111111")
+    arrow(2.5, 2.14, 3.8, 1.51)
+    arrow(7.5, 2.14, 6.2, 1.51)
 
     out_png.parent.mkdir(parents=True, exist_ok=True)
     plt.tight_layout()
